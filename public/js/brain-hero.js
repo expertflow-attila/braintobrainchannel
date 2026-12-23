@@ -267,7 +267,7 @@ window.BrainHero = (function () {
       }
       draw(dt);
     }
-    var paused = false;
+    var paused = false, dens = 1;
     function play() { if (raf || !ready || !started || lost || paused || !inView || document.hidden) return; if (REDUCED) { draw(0); return; } last = performance.now(); raf = requestAnimationFrame(frame); }
     function stop() { if (raf) { cancelAnimationFrame(raf); raf = 0; } }
 
@@ -279,7 +279,7 @@ window.BrainHero = (function () {
     }
     (opt.skyOnly ? Promise.resolve(null) : load(opt.src, opt.srcRaw)).then(function (buf) {
       var d = buf ? decode(buf, opt.copies || 1) : skyData(opt.skyPoints || 2600);
-      N = drawN = d.n;
+      N = d.n; drawN = Math.max(1, Math.round(N * dens));
       var b1 = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b1); gl.bufferData(gl.ARRAY_BUFFER, d.pos, gl.STATIC_DRAW);
       gl.enableVertexAttribArray(A.pos); gl.vertexAttribPointer(A.pos, 3, gl.FLOAT, false, 0, 0);
       var b2 = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b2); gl.bufferData(gl.ARRAY_BUFFER, d.att, gl.STATIC_DRAW);
@@ -311,6 +311,8 @@ window.BrainHero = (function () {
       /* for pages that hide the brain for a while (the quiz, while the questions are on screen) */
       pause: function () { paused = true; stop(); },
       resume: function () { paused = false; play(); },
+      /* draw only a share of the points (0..1): used to thin the sky out behind overlays */
+      density: function (f) { dens = Math.max(0, Math.min(1, f)); if (N) drawN = Math.max(1, Math.round(N * dens)); if (REDUCED && ready && started) draw(0); },
       info: function () { return { n: N, drawN: drawN, dpr: dpr, ready: ready, intro: intro }; }
     };
   }

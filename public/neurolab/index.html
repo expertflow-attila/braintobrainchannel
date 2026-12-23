@@ -475,9 +475,10 @@ html:not(.hero-go) .hero-c *{animation-play-state:paused!important}
   /* the soft drifting points: behind the hero, and behind every overlay panel */
   #skyWrap { position:absolute; inset:0; pointer-events:none; overflow:hidden; }
   #skyWrap.over { position:fixed; z-index:199; background:#0b0419; }
+  /* behind an overlay the sky is thinned out and dimmed, and the panel is opaque: nothing shows through the text */
   #skyWrap.over .brain-canvas { -webkit-mask-image:none; mask-image:none; }
+  #skyWrap.over .brain-canvas.is-ready { opacity:.55; }
   html.sky-on .ov { background:transparent; backdrop-filter:none; -webkit-backdrop-filter:none; }
-  html.sky-on .ov .panel { background:rgba(10,3,24,.78); }
 </style>
 <script>
 (function(){
@@ -1542,11 +1543,12 @@ function askDis(name) {
   if (!brain) return;
   root.classList.add('sky-on');
   function over(on) {
-    if (on) { wrap.classList.add('over'); document.body.appendChild(wrap); }
-    else if (!chatOnly) { wrap.classList.remove('over'); home.insertBefore(wrap, home.firstChild); }
+    if (on) { wrap.classList.add('over'); document.body.appendChild(wrap); brain.density(0.22); }
+    else if (!chatOnly) { wrap.classList.remove('over'); home.insertBefore(wrap, home.firstChild); brain.density(0.6); }
   }
   window.__skyOver = over;
   if (chatOnly || document.querySelector('.ov.open')) over(true);
+  if (!wrap.classList.contains('over')) brain.density(0.6);
   brain.start();
   window.__brain = brain;
 })();
