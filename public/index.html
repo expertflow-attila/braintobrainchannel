@@ -1,0 +1,2130 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abbas Anna Anoir — BrainToBrain · Neurobiológus kutató</title>
+<meta name="description" content="Abbas Anna Anoir neurobiológus kutató, PhD jelölt a Semmelweis Egyetemen, a BrainToBrain alapítója. Neurodegeneratív betegségek, indukált neuronok, az agy öregedése.">
+<meta name="author" content="Abbas Anna Anoir">
+
+<!-- Open Graph -->
+<meta property="og:title" content="Abbas Anna Anoir — BrainToBrain">
+<meta property="og:description" content="Neurobiológus kutató, PhD jelölt a Semmelweis Egyetemen. A tudomány mindenkié.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://braintobrainchannel.com">
+<meta property="og:image" content="https://braintobrainchannel.com/images/anna-design.png">
+<meta property="og:locale" content="hu_HU">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Abbas Anna Anoir — BrainToBrain">
+<meta name="twitter:description" content="Neurobiológus kutató, PhD jelölt a Semmelweis Egyetemen.">
+
+<!-- Favicon -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23d946ef'/%3E%3Cstop offset='100%25' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M16 4C9.4 4 4 9.4 4 16c0 3.2 1.3 6.2 3.5 8.4.5-2.3 2-4.2 4-5.3-.3-.9-.5-1.9-.5-3C11 12.7 13.2 10 16 10s5 2.7 5 6.1c0 1-.2 2-.5 3 2 1.1 3.5 3 4 5.3C26.7 22.2 28 19.2 28 16c0-6.6-5.4-12-12-12zm-3 12.1c0-1.7.7-3.2 1.8-4.2.4-.3.8-.6 1.2-.8.4.2.8.5 1.2.8 1.1 1 1.8 2.5 1.8 4.2 0 .7-.1 1.4-.3 2-.9-.3-1.8-.5-2.7-.5s-1.8.2-2.7.5c-.2-.6-.3-1.3-.3-2z' fill='url(%23g)'/%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style id="font-fallback-metrics">
+@font-face{font-family:'Montserrat-fallback';src:local('Arial');size-adjust:107%;ascent-override:90%;descent-override:24%;line-gap-override:0%}
+@font-face{font-family:'DMSans-fallback';src:local('Arial');size-adjust:103%;ascent-override:92%;descent-override:24%;line-gap-override:0%}
+:root{--font-mont:'Montserrat','Montserrat-fallback',Arial,sans-serif;--font-dms:'DM Sans','DMSans-fallback',Arial,sans-serif}
+</style>
+
+<style>
+/* ============================================================
+   CSS @property for animated gradients
+   ============================================================ */
+@property --border-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+@property --btn-glow {
+  syntax: '<number>';
+  initial-value: 0;
+  inherits: false;
+}
+@property --gradient-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+/* ============================================================
+   VARIABLES
+   ============================================================ */
+:root {
+  --bg-deep: #0e0520;
+  --bg: #1a0a2e;
+  --bg-mid: #251245;
+  --surface: #2a1650;
+  --surface-2: #331d5e;
+  --surface-3: #3d256b;
+  --magenta: #d946ef;
+  --magenta-light: #e879f9;
+  --magenta-dim: rgba(217,70,239,0.4);
+  --cyan: #22d3ee;
+  --cyan-light: #67e8f9;
+  --cyan-dim: rgba(34,211,238,0.4);
+  --blue: #818cf8;
+  --purple: #a78bfa;
+  --gradient: linear-gradient(135deg, #d946ef, #8b5cf6, #22d3ee);
+  --gradient-h: linear-gradient(90deg, #d946ef, #8b5cf6, #22d3ee);
+  --gradient-text: linear-gradient(135deg, #e879f9, #a78bfa, #67e8f9);
+  --white: #ffffff;
+  --text: #f0eaf8;
+  --text-dim: rgba(255,255,255,0.55);
+  --text-mid: rgba(255,255,255,0.75);
+  --border: rgba(255,255,255,0.06);
+  --glow-m: rgba(217,70,239,0.15);
+  --glow-c: rgba(34,211,238,0.1);
+  --radius: 4px;
+}
+
+/* ============================================================
+   RESET & BASE
+   ============================================================ */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; font-size: clamp(14px, 1.1vw, 18px); overflow-x: hidden; }
+body {
+  font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--bg-deep);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+::selection { background: var(--magenta); color: white; }
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--bg-deep); }
+::-webkit-scrollbar-thumb { background: var(--surface-3); border-radius: 3px; }
+
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+
+/* ============================================================
+   PAGE LOADER
+   ============================================================ */
+.page-loader {
+  position: fixed; inset: 0; z-index: 10000;
+  background: var(--bg-deep);
+  display: flex; align-items: center; justify-content: center;
+  transition: opacity 0.35s ease, visibility 0.35s ease;
+}
+.page-loader.loaded { opacity: 0; visibility: hidden; pointer-events: none; }
+.loader-content { text-align: center; }
+.loader-brand {
+  font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 1.6rem;
+  background: var(--gradient-text); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  margin-bottom: 1.5rem;
+}
+.loader-bar {
+  width: 120px; height: 2px; background: var(--surface); border-radius: 2px;
+  overflow: hidden; margin: 0 auto;
+}
+.loader-bar-inner {
+  width: 40%; height: 100%; background: var(--gradient-h); border-radius: 2px;
+  animation: loaderSlide 1s ease-in-out infinite;
+}
+@keyframes loaderSlide {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(350%); }
+}
+
+/* ============================================================
+   FILM GRAIN OVERLAY
+   ============================================================ */
+.film-grain {
+  position: fixed; inset: 0; z-index: 9998; pointer-events: none;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 256px 256px;
+}
+
+/* ============================================================
+   SPARKLE PARTICLES CANVAS
+   ============================================================ */
+#neural-canvas {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+}
+
+/* ============================================================
+   AMBIENT ORBS
+   ============================================================ */
+.ambient { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
+.ambient .orb { position: absolute; border-radius: 50%; filter: blur(120px); }
+.ambient .o1 { width: 600px; height: 600px; background: rgba(217,70,239,0.06); top: -15%; left: -10%; animation: aFloat 20s ease-in-out infinite; }
+.ambient .o2 { width: 500px; height: 500px; background: rgba(34,211,238,0.04); bottom: -10%; right: -10%; animation: aFloat 25s ease-in-out infinite reverse; }
+.ambient .o3 { width: 350px; height: 350px; background: rgba(139,92,246,0.04); top: 50%; left: 40%; animation: aFloat 22s ease-in-out infinite 3s; }
+@keyframes aFloat { 0%,100%{transform:translate(0,0)} 50%{transform:translate(40px,25px)} }
+
+/* ============================================================
+   NAV — Glassmorphism
+   ============================================================ */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  padding: 1rem max(4%, calc((100vw - 1200px) / 2)); display: flex; justify-content: space-between; align-items: center;
+  transition: all 0.4s;
+}
+nav.scrolled {
+  background: rgba(14,5,32,0.82); backdrop-filter: blur(30px) saturate(1.4);
+  -webkit-backdrop-filter: blur(30px) saturate(1.4);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  padding: 0.8rem max(4%, calc((100vw - 1200px) / 2));
+  box-shadow: 0 4px 30px rgba(0,0,0,0.3);
+}
+.nav-brand { display: flex; align-items: center; gap: 0.6rem; text-decoration: none; }
+.nav-brand img, .tnav-brand img.logo-soft { transform-origin:center; will-change:transform,opacity; animation: logoBreathe 9s ease-in-out infinite, logoShimmer 7s ease-in-out infinite; }
+@keyframes logoBreathe {
+  0%,100% { transform: scale(1); }
+  50%     { transform: scale(1.012); }
+}
+@keyframes logoShimmer {
+  0%,100% { opacity: 1; }
+  50%     { opacity: 0.92; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav-brand img, .tnav-brand img.logo-soft { animation: none; }
+}
+.nav-brand-text { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 1.1rem; color: var(--white); }
+.nav-brand-text span { background: var(--gradient-text); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+.nav-links { display: flex; gap: 2rem; list-style: none; }
+.nav-links a {
+  color: var(--text-dim); text-decoration: none; font-size: 0.75rem; font-weight: 500;
+  letter-spacing: 0.06em; text-transform: uppercase; transition: color 0.3s;
+  position: relative; padding: 0.2rem 0;
+}
+.nav-links a::after {
+  content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px;
+  background: var(--gradient-h); transition: width 0.3s; border-radius: 1px;
+}
+.nav-links a:hover { color: var(--white); }
+.nav-links a:hover::after { width: 100%; }
+
+/* AI Asszisztens gomb a navban — kvíz "act" stílus */
+.nav-ai-btn {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.45rem 0.9rem;
+  font-family: 'DM Sans', sans-serif; font-size: 0.75rem; font-weight: 500;
+  letter-spacing: 0.02em;
+  color: #f0abfc; text-decoration: none;
+  background: rgba(217,70,239,0.08);
+  border: 1px solid rgba(217,70,239,0.15);
+  border-radius: 4px;
+  transition: all 0.25s ease;
+  margin-left: 1rem;
+  white-space: nowrap;
+}
+.nav-ai-btn:hover {
+  color: #fff;
+  border-color: rgba(217,70,239,0.45);
+  background: rgba(217,70,239,0.14);
+  box-shadow: 0 0 14px rgba(217,70,239,0.18);
+}
+@media (max-width: 900px) { .nav-ai-btn { display: none; } }
+
+/* Hamburger */
+.nav-toggle {
+  display: none; background: none; border: none; cursor: pointer;
+  width: 32px; height: 24px; position: relative; z-index: 1001;
+}
+.nav-toggle span {
+  display: block; width: 100%; height: 2px; background: var(--text);
+  position: absolute; left: 0; transition: all 0.35s cubic-bezier(0.77,0.2,0.05,1);
+  border-radius: 1px;
+}
+.nav-toggle span:nth-child(1) { top: 0; }
+.nav-toggle span:nth-child(2) { top: 50%; transform: translateY(-50%); }
+.nav-toggle span:nth-child(3) { bottom: 0; }
+
+.nav-toggle.active span:nth-child(1) { top: 50%; transform: translateY(-50%) rotate(45deg); }
+.nav-toggle.active span:nth-child(2) { opacity: 0; transform: translateX(-10px); }
+.nav-toggle.active span:nth-child(3) { bottom: 50%; transform: translateY(50%) rotate(-45deg); }
+
+/* Mobile nav overlay */
+.mobile-nav {
+  position: fixed; inset: 0; z-index: 999;
+  background: rgba(14,5,32,0.97); backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2rem;
+  opacity: 0; visibility: hidden; transform: scale(1.05);
+  transition: all 0.4s cubic-bezier(0.16,1,0.3,1);
+}
+.mobile-nav.open { opacity: 1; visibility: visible; transform: scale(1); }
+.mobile-nav a {
+  font-family: 'Montserrat', sans-serif; font-size: 1.5rem; font-weight: 600;
+  color: var(--text-mid); text-decoration: none; letter-spacing: 0.04em;
+  transition: opacity 0.6s cubic-bezier(0.22,0.61,0.36,1), transform 0.6s cubic-bezier(0.22,0.61,0.36,1), color 0.3s;
+  opacity: 0; transform: translateY(24px);
+  will-change: opacity, transform;
+}
+.mobile-nav.open a { opacity: 1; transform: translateY(0); }
+.mobile-nav a:nth-child(1) { transition-delay: 0.10s, 0.10s, 0s; }
+.mobile-nav a:nth-child(2) { transition-delay: 0.18s, 0.18s, 0s; }
+.mobile-nav a:nth-child(3) { transition-delay: 0.26s, 0.26s, 0s; }
+.mobile-nav a:nth-child(4) { transition-delay: 0.34s, 0.34s, 0s; }
+.mobile-nav a:nth-child(5) { transition-delay: 0.42s, 0.42s, 0s; }
+.mobile-nav a:nth-child(6) { transition-delay: 0.50s, 0.50s, 0s; }
+.mobile-nav a:hover { color: var(--magenta-light); }
+
+/* ============================================================
+   HERO — a brain made of points of light
+   ============================================================ */
+.hero {
+  position: relative; z-index: 1; min-height: 100vh; min-height: 100dvh;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: transparent !important;
+}
+
+/* SVG Grid overlay */
+.hero-grid-svg {
+  display: none;
+}
+
+@keyframes grid-draw {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+/* Gradient overlays */
+.hero-gradient-overlay {
+  display: none;
+}
+
+/* Floating elements */
+.hero-floating {
+  position: absolute; inset: 0; z-index: 3; pointer-events: none; overflow: hidden;
+}
+.hero-float-dot {
+  position: absolute; border-radius: 50%; opacity: 0.6;
+  animation: float var(--dur, 8s) ease-in-out infinite;
+}
+@keyframes float {
+  0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.4; }
+  25% { transform: translate(var(--dx, 15px), var(--dy, -20px)) scale(1.2); opacity: 0.7; }
+  50% { transform: translate(var(--dx2, -10px), var(--dy2, 25px)) scale(0.9); opacity: 0.5; }
+  75% { transform: translate(var(--dx3, 20px), var(--dy3, -15px)) scale(1.1); opacity: 0.65; }
+}
+
+/* Hero content */
+.hero-content {
+  position: relative; z-index: 10; text-align: center;
+  max-width: 760px; padding: 0 2rem;
+  transition: opacity 0.1s linear;
+}
+
+.hero-byline {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 500;
+  font-size: 0.95rem;
+  letter-spacing: 0.22em;
+  color: var(--cyan);
+  text-shadow: 0 0 24px rgba(34,211,238,0.35);
+  margin-bottom: 1.1rem;
+  opacity: 0;
+  animation: fUp 0.8s ease 0.2s forwards;
+}
+.hero-byline::before, .hero-byline::after {
+  content: ''; display: inline-block; width: 28px; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(34,211,238,0.45));
+  vertical-align: middle; margin-right: 14px;
+}
+.hero-byline::after {
+  background: linear-gradient(90deg, rgba(34,211,238,0.45), transparent);
+  margin-left: 14px; margin-right: 0;
+}
+
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  padding: 0.45rem 1.1rem; background: rgba(217,70,239,0.08);
+  border: 1px solid rgba(217,70,239,0.15);
+  font-size: 0.65rem; font-weight: 600; letter-spacing: 0.15em;
+  text-transform: uppercase; color: var(--magenta-light);
+  margin-bottom: 2rem; border-radius: var(--radius);
+}
+.hero-tag .dot {
+  width: 6px; height: 6px; border-radius: 50%; background: var(--magenta);
+  animation: blink 2s ease infinite;
+}
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+.hero h1 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(2.5rem, 5.5vw, 5rem); font-weight: 900;
+  line-height: 1.05; color: var(--text); margin-bottom: 1.2rem;
+}
+.hero h1 .grad {
+  background: var(--gradient-text); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-sub {
+  font-size: 1.05rem; font-weight: 400; color: var(--text-mid);
+  max-width: 580px; line-height: 1.8; margin: 0 auto 0.6rem;
+}
+
+.hero-tagline {
+  font-size: clamp(0.92rem, 1.1vw, 1.05rem);
+  color: rgba(255,255,255,0.78);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  margin-bottom: 2.5rem;
+  min-height: 1.5em;
+  max-width: 560px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.hero-cta {
+  display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;
+  opacity: 0; animation: fUp 0.5s ease 1.2s forwards;
+}
+
+@keyframes fUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+
+/* Word-by-word animation */
+@keyframes word-appear {
+  0% { opacity: 0; transform: translateY(8px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+.word {
+  display: inline-block; opacity: 0; margin: 0 0.15em;
+}
+.word.animate {
+  animation: word-appear 0.25s ease-out forwards;
+}
+
+/* Click ripple */
+@keyframes pulse-glow {
+  0% { width: 4px; height: 4px; opacity: 1; }
+  100% { width: 80px; height: 80px; opacity: 0; }
+}
+
+/* ============================================================
+   GRADIENT BUTTONS (21st.dev serafimcloud-inspired)
+   ============================================================ */
+.btn {
+  padding: 0.85rem 2rem; font-family: 'Montserrat', sans-serif;
+  font-weight: 700; font-size: 0.75rem; letter-spacing: 0.06em;
+  text-transform: uppercase; border: none; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  text-decoration: none; border-radius: 6px; position: relative;
+  overflow: hidden; z-index: 1;
+  transition: transform 0.35s cubic-bezier(0.16,1,0.3,1), box-shadow 0.35s cubic-bezier(0.16,1,0.3,1);
+}
+
+.btn-grad {
+  background: radial-gradient(ellipse at 50% 120%, #251245 20%, #0e0520 80%);
+  color: white;
+  border: 1px solid rgba(217,70,239,0.25);
+  --btn-glow: 0;
+  transition: --btn-glow 0.5s ease, transform 0.35s cubic-bezier(0.16,1,0.3,1), box-shadow 0.5s ease, border-color 0.4s;
+}
+.btn-grad::before {
+  content: ''; position: absolute; inset: -1px;
+  border-radius: 7px;
+  background: conic-gradient(from var(--border-angle), #d946ef, #8b5cf6, #22d3ee, #8b5cf6, #d946ef);
+  z-index: -2;
+  animation: borderSpin 4s linear infinite;
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.btn-grad::after {
+  content: ''; position: absolute; inset: 1px;
+  border-radius: 5px;
+  background: radial-gradient(ellipse at 50% 120%, #251245 20%, #0e0520 80%);
+  z-index: -1;
+  transition: background 0.4s;
+}
+.btn-grad:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 40px rgba(217,70,239,0.35), 0 0 20px rgba(217,70,239,0.15);
+  border-color: transparent;
+}
+.btn-grad:hover::before { opacity: 1; }
+.btn-grad:hover::after {
+  background: radial-gradient(ellipse at 50% 80%, #331d5e 0%, #1a0a2e 80%);
+}
+.btn-grad:active { transform: translateY(-1px); }
+
+@keyframes borderSpin {
+  0% { --border-angle: 0deg; }
+  100% { --border-angle: 360deg; }
+}
+
+.btn-outline {
+  background: rgba(26,10,46,0.55);
+  color: var(--white);
+  border: 1px solid rgba(167,139,250,0.45);
+  transition: all 0.35s cubic-bezier(0.16,1,0.3,1);
+}
+.btn-outline:hover {
+  border-color: rgba(217,70,239,0.7);
+  background: rgba(42,22,80,0.7);
+  color: var(--white);
+  transform: translateY(-2px);
+  box-shadow: 0 0 22px rgba(217,70,239,0.22), 0 0 8px rgba(167,139,250,0.18);
+}
+.btn-outline:active { transform: translateY(0); }
+
+/* Scroll hint */
+.scroll-hint {
+  position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 0.4rem;
+  opacity: 0; animation: fadeIn 0.6s ease 1.6s forwards; z-index: 10;
+}
+@keyframes fadeIn { from{opacity:0} to{opacity:1} }
+.scroll-hint span {
+  font-size: 0.55rem; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--text-dim); font-weight: 500;
+}
+.scroll-hint .bar {
+  width: 1px; height: 30px;
+  background: linear-gradient(to bottom, var(--magenta), transparent);
+  animation: sPulse 2s ease infinite;
+}
+@keyframes sPulse { 0%,100%{opacity:0.3} 50%{opacity:1} }
+
+/* ============================================================
+   SECTIONS (shared)
+   ============================================================ */
+section { position: relative; z-index: 2; padding: 7rem 4%; background: #0e0520; }
+section > * { max-width: 1200px; margin-left: auto; margin-right: auto; }
+.s-label {
+  display: flex; align-items: center; gap: 0.6rem;
+  font-size: 0.6rem; font-weight: 700; letter-spacing: 0.2em;
+  text-transform: uppercase; color: var(--magenta-light); margin-bottom: 0.75rem;
+  width: fit-content;
+}
+.s-label .num { font-family: 'JetBrains Mono', monospace; color: var(--magenta-dim); font-size: 0.55rem; }
+
+/* TEXT HOVER EFFECT for section titles */
+.s-title {
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(1.7rem, 3.5vw, 2.8rem);
+  font-weight: 700; color: var(--white); margin-bottom: 1.2rem; line-height: 1.15;
+  position: relative; display: inline-block;
+  background: linear-gradient(135deg, var(--white) 0%, var(--white) 100%);
+  background-clip: text; -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  transition: background 0.1s;
+}
+.s-title.hover-active {
+  background: radial-gradient(circle 120px at var(--mx, 50%) var(--my, 50%), #e879f9 0%, #a78bfa 30%, #67e8f9 60%, var(--white) 80%);
+  background-clip: text; -webkit-background-clip: text;
+}
+
+/* ============================================================
+   REVEAL (scroll-triggered with stagger)
+   ============================================================ */
+.reveal {
+  opacity: 0; transform: translateY(28px);
+  transition: opacity 1.1s cubic-bezier(0.22,0.61,0.36,1), transform 1.1s cubic-bezier(0.22,0.61,0.36,1);
+}
+.reveal.vis { opacity: 1; transform: translateY(0); }
+.reveal-left {
+  opacity: 0; transform: translateX(-28px);
+  transition: opacity 1.1s cubic-bezier(0.22,0.61,0.36,1), transform 1.1s cubic-bezier(0.22,0.61,0.36,1);
+}
+.reveal-left.vis { opacity: 1; transform: translateX(0); }
+.reveal-right {
+  opacity: 0; transform: translateX(28px);
+  transition: opacity 1.1s cubic-bezier(0.22,0.61,0.36,1), transform 1.1s cubic-bezier(0.22,0.61,0.36,1);
+}
+.reveal-right.vis { opacity: 1; transform: translateX(0); }
+.reveal-scale {
+  opacity: 0; transform: scale(0.95);
+  transition: opacity 1.1s cubic-bezier(0.22,0.61,0.36,1), transform 1.1s cubic-bezier(0.22,0.61,0.36,1);
+}
+.reveal-scale.vis { opacity: 1; transform: scale(1); }
+.stagger > * { transition-delay: calc(var(--i, 0) * 0.14s); }
+
+/* ============================================================
+   ABOUT
+   ============================================================ */
+.about { background: linear-gradient(180deg, var(--bg-deep) 0%, var(--bg) 100%); }
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; margin-top: 2.5rem; align-items: center; }
+.about-photo { position: relative; }
+.anna-photo-frame {
+  position: relative;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #d946ef, #8b5cf6, #22d3ee);
+  padding: 2px;
+  box-shadow: 0 30px 80px rgba(217,70,239,0.25), 0 0 60px rgba(34,211,238,0.15);
+}
+.anna-photo-frame::before {
+  content: '';
+  position: absolute;
+  inset: -20px;
+  background: radial-gradient(circle at 30% 30%, rgba(217,70,239,0.4), transparent 60%),
+              radial-gradient(circle at 70% 70%, rgba(34,211,238,0.3), transparent 60%);
+  filter: blur(40px);
+  z-index: -1;
+  border-radius: 18px;
+}
+.anna-photo-frame::after {
+  content: '';
+  position: absolute;
+  inset: 2px;
+  border-radius: 16px;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 15% 90%, rgba(167,139,250,0.18) 0%, rgba(139,92,246,0.08) 25%, transparent 50%);
+}
+.anna-photo-frame img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 16px;
+}
+.about-text p {
+  color: var(--text-dim); margin-bottom: 1.2rem; font-size: 0.95rem;
+  font-weight: 300; line-height: 1.8;
+}
+.about-text p strong { color: var(--text-mid); font-weight: 500; }
+
+/* STATS with animated counters and border beam */
+.about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+.stat {
+  padding: 1.8rem; background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); transition: all 0.4s cubic-bezier(0.16,1,0.3,1);
+  position: relative; overflow: hidden;
+}
+.stat::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(217,70,239,0.05), transparent 60%);
+  opacity: 0; transition: opacity 0.4s;
+}
+.stat:hover {
+  border-color: rgba(217,70,239,0.2); transform: translateY(-5px);
+  box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+}
+.stat:hover::after { opacity: 1; }
+
+/* Border Beam on stat cards */
+.stat .border-beam {
+  position: absolute; width: 80px; height: 80px;
+  border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, rgba(217,70,239,0.6), rgba(34,211,238,0.4), transparent 70%);
+  filter: blur(6px);
+  offset-path: rect(0 100% 100% 0 round 4px);
+  offset-distance: 0%;
+  animation: border-beam 4s linear infinite;
+  z-index: 5;
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.stat:hover .border-beam { opacity: 1; }
+.stat:nth-child(2) .border-beam { animation-delay: -1s; }
+.stat:nth-child(3) .border-beam { animation-delay: -2s; }
+.stat:nth-child(4) .border-beam { animation-delay: -3s; }
+
+@keyframes border-beam {
+  0% { offset-distance: 0%; }
+  100% { offset-distance: 100%; }
+}
+
+.stat-num {
+  font-family: 'Montserrat', sans-serif; font-size: 2.5rem; font-weight: 900;
+  background: var(--gradient-text); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1; margin-bottom: 0.4rem;
+  position: relative; z-index: 1;
+}
+.stat-lbl {
+  font-size: 0.7rem; font-weight: 500; color: var(--text-dim); letter-spacing: 0.02em;
+  position: relative; z-index: 1;
+}
+
+/* ============================================================
+   RESEARCH — 3D CARD EFFECT
+   ============================================================ */
+.research { background: var(--bg); }
+.research-cards { display: grid; grid-template-columns: repeat(2,1fr); gap: 1.5rem; margin-top: 2.5rem; }
+
+.r-card-wrapper {
+  perspective: 1000px;
+  border-radius: var(--radius);
+  height: 100%;
+}
+.project-card-wrapper {
+  position: relative;
+  border-radius: var(--radius);
+  height: 100%;
+}
+
+/* Glowing cursor-follow border effect */
+.glow-card {
+  --glow-x: 50%;
+  --glow-y: 50%;
+  position: relative;
+}
+.glow-card::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  background: radial-gradient(
+    300px circle at var(--glow-x) var(--glow-y),
+    rgba(217,70,239,0.25),
+    rgba(139,92,246,0.1) 40%,
+    transparent 70%
+  );
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  z-index: -1;
+  pointer-events: none;
+}
+.glow-card:hover::after {
+  opacity: 1;
+}
+.r-card {
+  padding: 2.2rem; background: var(--surface); border: 1px solid var(--border);
+  position: relative; overflow: hidden; border-radius: var(--radius);
+  transition: box-shadow 0.4s cubic-bezier(0.16,1,0.3,1), border-color 0.4s;
+  transform-style: preserve-3d;
+  will-change: transform;
+  height: 100%;
+  display: flex; flex-direction: column;
+}
+.r-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: var(--gradient-h); transform: scaleX(0); transform-origin: left;
+  transition: transform 0.4s cubic-bezier(0.16,1,0.3,1);
+}
+.r-card::after {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 0%), rgba(217,70,239,0.08), transparent 60%);
+  opacity: 0; transition: opacity 0.4s;
+  pointer-events: none;
+}
+.r-card:hover::before { transform: scaleX(1); }
+.r-card:hover::after { opacity: 1; }
+.r-card:hover {
+  border-color: rgba(217,70,239,0.15);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+}
+
+.r-card-icon {
+  margin-bottom: 1.2rem; position: relative; z-index: 1;
+  transform: translateZ(30px);
+  display: flex; align-items: center;
+}
+.r-card h3 {
+  font-family: 'Montserrat', sans-serif; font-size: 1.05rem; font-weight: 700;
+  color: var(--white); margin-bottom: 0.5rem; position: relative; z-index: 1;
+  transform: translateZ(20px);
+}
+.r-card p {
+  font-size: 0.85rem; color: var(--text-dim); font-weight: 300;
+  line-height: 1.7; position: relative; z-index: 1;
+  transform: translateZ(10px);
+  flex: 1;
+}
+
+/* ============================================================
+   PUBLICATIONS (expandable) with border beam
+   ============================================================ */
+.publications { background: linear-gradient(180deg, var(--bg) 0%, var(--bg-deep) 100%); }
+.pub-list { margin-top: 2.5rem; display: flex; flex-direction: column; gap: 2px; }
+.pub-item {
+  display: grid; grid-template-columns: auto 1fr auto;
+  gap: 1.5rem; align-items: center;
+  padding: 1.4rem 1.8rem; background: var(--surface);
+  border-left: 2px solid transparent; border-radius: var(--radius);
+  transition: all 0.35s cubic-bezier(0.16,1,0.3,1); cursor: pointer;
+  position: relative; overflow: hidden;
+}
+.pub-item:hover {
+  background: var(--surface-2); border-left-color: var(--magenta);
+  transform: translateX(4px);
+}
+.pub-year {
+  font-family: 'JetBrains Mono', monospace; font-size: 0.7rem;
+  color: var(--magenta-dim); min-width: 45px;
+}
+.pub-title { font-size: 0.9rem; color: var(--text-mid); line-height: 1.5; }
+.pub-journal { font-size: 0.7rem; color: var(--text-dim); font-style: italic; margin-top: 0.2rem; }
+.pub-arrow {
+  color: var(--cyan); opacity: 0; transform: translateX(-10px) rotate(0deg);
+  transition: all 0.35s; font-size: 0.9rem;
+}
+.pub-item:hover .pub-arrow { opacity: 1; transform: translateX(0); }
+
+.pub-detail {
+  max-height: 0; overflow: hidden; grid-column: 1 / -1;
+  transition: max-height 0.5s cubic-bezier(0.16,1,0.3,1), padding 0.3s;
+  padding: 0 0;
+}
+.pub-item.expanded .pub-detail { max-height: 200px; padding: 1rem 0 0; }
+.pub-item.expanded .pub-arrow { opacity: 1; transform: translateX(0) rotate(90deg); }
+.pub-detail-inner {
+  font-size: 0.8rem; color: var(--text-dim); line-height: 1.7;
+  border-top: 1px solid var(--border); padding-top: 1rem;
+}
+.pub-detail-inner .pub-tags { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.5rem; }
+.pub-tag {
+  font-family: 'JetBrains Mono', monospace; font-size: 0.6rem;
+  padding: 0.25rem 0.6rem; background: rgba(217,70,239,0.08);
+  border: 1px solid rgba(217,70,239,0.12); border-radius: 2px;
+  color: var(--magenta-light); letter-spacing: 0.04em;
+}
+
+/* ============================================================
+   TALKS
+   ============================================================ */
+.talks { background: var(--bg-deep); }
+.talks-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 2.5rem; }
+.talk {
+  padding: 2rem; background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); transition: all 0.4s cubic-bezier(0.16,1,0.3,1);
+  position: relative; overflow: hidden; height: 100%;
+  display: flex; flex-direction: column;
+}
+.talk::before {
+  content: ''; position: absolute; top: 0; left: 0; bottom: 0; width: 3px;
+  background: linear-gradient(to bottom, var(--cyan), transparent);
+  opacity: 0; transition: opacity 0.4s;
+}
+.talk:hover { transform: translateY(-4px); border-color: rgba(34,211,238,0.2); box-shadow: 0 15px 40px rgba(0,0,0,0.3); }
+.talk:hover::before { opacity: 1; }
+.talk-type {
+  font-size: 0.6rem; font-weight: 700; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--cyan); margin-bottom: 0.8rem;
+}
+.talk h3 {
+  font-family: 'Montserrat', sans-serif; font-size: 1rem; font-weight: 600;
+  color: var(--white); margin-bottom: 0.3rem;
+}
+.talk .venue { font-size: 0.8rem; color: var(--text-dim); }
+.talk .date {
+  font-family: 'JetBrains Mono', monospace; font-size: 0.65rem;
+  color: var(--magenta-dim); margin-top: 0.8rem;
+}
+
+/* ============================================================
+   BRAINTOBRAIN PROJECTS (cross-links)
+   ============================================================ */
+.projects { background: var(--bg); }
+.projects-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 2.5rem; }
+.project-card {
+  padding: 2.5rem; background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); text-decoration: none; display: flex; flex-direction: column;
+  transition: all 0.4s cubic-bezier(0.16,1,0.3,1);
+  position: relative; overflow: hidden; height: 100%;
+}
+.project-card::before {
+  content: ''; position: absolute; inset: 0;
+  background: var(--gradient); opacity: 0;
+  transition: opacity 0.5s;
+}
+.project-card:hover {
+  transform: translateY(-5px); border-color: rgba(217,70,239,0.2);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+}
+.project-card:hover::before { opacity: 0.04; }
+
+/* Border beam on project cards — disabled */
+.project-card .border-beam { display: none; }
+.project-card:nth-child(2) .border-beam { display: none; }
+
+.project-card-icon { margin-bottom: 1rem; position: relative; z-index: 1; display: flex; align-items: center; }
+.project-card h3 {
+  font-family: 'Montserrat', sans-serif; font-size: 1.1rem; font-weight: 700;
+  color: var(--white); margin-bottom: 0.5rem; position: relative; z-index: 1;
+}
+.project-card p {
+  font-size: 0.85rem; color: var(--text-dim); line-height: 1.7;
+  position: relative; z-index: 1; margin-bottom: 1.2rem; flex: 1;
+}
+.project-card .card-link {
+  font-family: 'JetBrains Mono', monospace; font-size: 0.7rem;
+  color: var(--cyan); position: relative; z-index: 1;
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  transition: gap 0.3s;
+}
+.project-card:hover .card-link { gap: 0.7rem; }
+
+/* ============================================================
+   NEWSLETTER CTA
+   ============================================================ */
+.newsletter {
+  background: linear-gradient(180deg, var(--bg) 0%, var(--bg-deep) 100%);
+  text-align: center;
+}
+.newsletter-inner {
+  max-width: 560px; margin: 0 auto;
+  padding: 3rem; background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); position: relative; overflow: hidden;
+}
+.newsletter-inner::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0;
+  height: 3px; background: var(--gradient-h);
+}
+
+/* Border beam on newsletter — disabled */
+.newsletter-inner .border-beam { display: none; }
+
+.newsletter h3 {
+  font-family: 'Montserrat', sans-serif; font-size: 1.3rem; font-weight: 700;
+  color: var(--white); margin-bottom: 0.5rem; position: relative; z-index: 1;
+}
+.newsletter p {
+  font-size: 0.85rem; color: var(--text-dim); margin-bottom: 1.5rem; line-height: 1.7;
+  position: relative; z-index: 1;
+}
+.newsletter-form {
+  display: flex; gap: 0.5rem; max-width: 420px; margin: 0 auto;
+  position: relative; z-index: 1;
+}
+.newsletter-form input {
+  flex: 1; padding: 0.8rem 1rem; background: var(--bg-deep);
+  border: 1px solid var(--border); border-radius: var(--radius);
+  color: var(--text); font-family: 'DM Sans', sans-serif; font-size: 0.85rem;
+  outline: none; transition: border-color 0.3s;
+}
+.newsletter-form input::placeholder { color: var(--text-dim); }
+.newsletter-form input:focus { border-color: var(--magenta); }
+.newsletter-form button {
+  padding: 0.8rem 1.5rem; background: var(--gradient); border: none;
+  border-radius: var(--radius); color: white; font-family: 'Montserrat', sans-serif;
+  font-weight: 700; font-size: 0.7rem; letter-spacing: 0.06em;
+  text-transform: uppercase; cursor: pointer;
+  transition: all 0.35s; white-space: nowrap;
+}
+.newsletter-form button:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(217,70,239,0.3); }
+.newsletter-success {
+  display: none; color: var(--cyan); font-size: 0.85rem; margin-top: 1rem;
+  font-weight: 500; position: relative; z-index: 1;
+}
+
+/* ============================================================
+   CONTACT
+   ============================================================ */
+.contact {
+  background: linear-gradient(180deg, var(--bg-deep) 0%, #080215 100%);
+  text-align: center; padding-bottom: 3rem;
+}
+.contact-inner { max-width: 600px; margin: 0 auto; }
+.contact-desc {
+  color: var(--text-dim); font-size: 0.95rem; font-weight: 300;
+  margin-bottom: 2.5rem; line-height: 1.75;
+}
+.divider { width: 60px; height: 2px; background: var(--gradient-h); margin: 0 auto 2rem; border-radius: 1px; }
+
+.contact-form {
+  display: grid; gap: 1rem; text-align: left;
+  margin-bottom: 2.5rem;
+}
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.form-group { display: flex; flex-direction: column; gap: 0.3rem; }
+.form-group label {
+  font-size: 0.65rem; font-weight: 600; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--text-dim);
+}
+.form-group input,
+.form-group textarea {
+  padding: 0.8rem 1rem; background: var(--surface);
+  border: 1px solid var(--border); border-radius: var(--radius);
+  color: var(--text); font-family: 'DM Sans', sans-serif; font-size: 0.85rem;
+  outline: none; transition: border-color 0.3s, box-shadow 0.3s;
+  resize: vertical;
+}
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: var(--magenta);
+  box-shadow: 0 0 0 3px rgba(217,70,239,0.08);
+}
+.form-group textarea { min-height: 100px; }
+.form-submit {
+  display: flex; justify-content: center; margin-top: 0.5rem;
+}
+.form-submit .btn { min-width: 200px; justify-content: center; }
+
+.social-row { display: flex; justify-content: center; gap: 0.5rem; flex-wrap: nowrap; margin-bottom: 2rem; }
+.soc-link {
+  display: flex; align-items: center; gap: 0.5rem;
+  padding: 0.55rem 0.8rem; background: var(--surface);
+  border: 1px solid var(--border); border-radius: var(--radius);
+  color: var(--text-mid); text-decoration: none;
+  font-size: 0.75rem; font-weight: 500;
+  transition: all 0.35s cubic-bezier(0.16,1,0.3,1);
+}
+.soc-link:hover {
+  border-color: var(--magenta); color: var(--magenta-light);
+  transform: translateY(-3px); box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+}
+.soc-link svg { width: 15px; height: 15px; flex-shrink: 0; }
+
+/* Minimal social row for About section — just icons, subtle */
+.social-row-min { display: flex; gap: 0.9rem; margin-top: 2rem; align-items: center; }
+.social-row-min .soc-mini {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 36px; height: 36px;
+  color: rgba(240,234,248,0.55);
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 50%;
+  text-decoration: none;
+  transition: all 0.35s cubic-bezier(0.16,1,0.3,1);
+}
+.social-row-min .soc-mini svg { width: 15px; height: 15px; display: block; }
+.social-row-min .soc-mini:hover {
+  color: #f0eaf8;
+  border-color: rgba(217,70,239,0.5);
+  background: rgba(217,70,239,0.08);
+  transform: translateY(-2px);
+}
+.contact-email {
+  font-family: 'JetBrains Mono', monospace; font-size: 0.8rem;
+  background: var(--gradient-text); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-decoration: none; border-bottom: 1px solid rgba(217,70,239,0.3);
+  padding-bottom: 2px; transition: border-color 0.3s;
+}
+.contact-email:hover { border-bottom-color: var(--magenta); }
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer {
+  position: relative; z-index: 2; text-align: center;
+  padding: 2rem 8%; border-top: 1px solid var(--border);
+  font-size: 0.65rem; color: var(--text-dim); background: #080215;
+}
+
+/* ============================================================
+   BACK TO TOP
+   ============================================================ */
+.back-to-top {
+  position: fixed; bottom: 2rem; right: 2rem; z-index: 900;
+  width: 44px; height: 44px; border-radius: 50%;
+  background: var(--surface); border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; opacity: 0; visibility: hidden;
+  transform: translateY(10px);
+  transition: all 0.4s cubic-bezier(0.16,1,0.3,1);
+  color: var(--text-mid); font-size: 1.1rem;
+}
+.back-to-top.visible { opacity: 1; visibility: visible; transform: translateY(0); }
+.back-to-top:hover {
+  background: var(--surface-2); border-color: var(--magenta);
+  color: var(--magenta-light); transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(217,70,239,0.2);
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 1024px) {
+  section { padding: 5rem 5%; }
+  .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  .research-cards { grid-template-columns: 1fr 1fr; }
+  .projects-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 768px) {
+  html { font-size: clamp(14px, 2.5vw, 16px); }
+  .nav-links { display: none; }
+  .nav-toggle { display: block; }
+  .research-cards { grid-template-columns: 1fr; }
+  .talks-grid { grid-template-columns: 1fr; }
+  .projects-grid { grid-template-columns: 1fr; }
+  .hero-cta { flex-wrap: wrap; justify-content: center; gap: 0.75rem; }
+  .about-stats { grid-template-columns: 1fr 1fr; }
+  .pub-item { grid-template-columns: auto 1fr; gap: 1rem; padding: 1.2rem 1rem; }
+  .pub-arrow { display: none; }
+  .form-row { grid-template-columns: 1fr; }
+  .newsletter-form { flex-direction: column; }
+  section { padding: 4rem 5%; }
+  .hero { padding: 0 5%; }
+  .hero-content {
+    padding: 1.5rem;
+    background: radial-gradient(ellipse at center, rgba(14,5,32,0.65) 0%, transparent 75%);
+    border-radius: 1rem;
+  }
+  .hero-content h1,
+  .hero-content .hero-sub,
+  .hero-content .hero-tagline,
+  .hero-content .hero-tag {
+    text-shadow: 0 2px 16px rgba(0,0,0,0.85), 0 0 40px rgba(14,5,32,0.9);
+  }
+  .hero-gradient-overlay {
+    background: linear-gradient(to right, rgba(14,5,32,0.9), rgba(14,5,32,0.3) 30%, rgba(14,5,32,0.3) 70%, rgba(14,5,32,0.9)),
+                linear-gradient(to bottom, transparent 40%, rgba(14,5,32,0.98));
+  }
+}
+
+@media (max-width: 480px) {
+  .about-stats { grid-template-columns: 1fr; }
+  .social-row { flex-wrap: wrap; }
+  .soc-link { padding: 0.45rem 0.6rem; font-size: 0.65rem; }
+  .soc-link svg { width: 13px; height: 13px; }
+  .hero h1 { font-size: clamp(2rem, 8vw, 3rem); }
+}
+
+/* Link Preview Hover Cards */
+.link-preview-trigger { position: relative; }
+.link-preview-card {
+  position: absolute;
+  bottom: calc(100% + 12px);
+  left: 50%;
+  transform: translateX(-50%) scale(0.6);
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 1000;
+  background: var(--surface, #1a0a2e);
+  border: 1px solid rgba(217,70,239,0.2);
+  border-radius: 12px;
+  padding: 4px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 30px rgba(217,70,239,0.1);
+  width: 220px;
+}
+.link-preview-trigger:hover .link-preview-card {
+  opacity: 1;
+  transform: translateX(-50%) scale(1);
+  pointer-events: auto;
+}
+.link-preview-card img {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  display: block;
+}
+.link-preview-card .preview-url {
+  font-size: 0.65rem;
+  color: rgba(255,255,255,0.4);
+  padding: 4px 6px 2px;
+  font-family: 'JetBrains Mono', monospace;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+@media (max-width: 768px) {
+  .link-preview-card { display: none !important; }
+}
+
+/* ============================================================
+   HERO BRAIN — points of light on the surface of a real brain
+   ============================================================ */
+.brain-canvas {
+  position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; display: block;
+  opacity: 0; transition: opacity 1.4s ease;
+  -webkit-mask-image: linear-gradient(180deg, #000 84%, transparent 100%); mask-image: linear-gradient(180deg, #000 84%, transparent 100%);
+}
+.brain-canvas.is-ready { opacity: 1; }
+.hero-content::before {
+  content: ''; position: absolute; left: 50%; top: 50%; width: min(860px, 130vw); height: 135%; transform: translate(-50%, -50%);
+  z-index: -1; pointer-events: none;
+  background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(14,5,32,0.60), rgba(14,5,32,0.34) 46%, transparent 72%);
+}
+@media (max-width: 768px) {
+  .hero-content::before { display: none; }
+  /* a dark text-shadow shows through the gradient-filled title and turns it grey */
+  .hero-content h1 { text-shadow: none; }
+}
+
+/* ============================================================
+   QUIET DETAILS — a synaptic spark on buttons, faint neurons behind the sections
+   ============================================================ */
+.nav-ai-btn { position: relative; overflow: hidden; }
+.spark { position: absolute; left: 0; width: 36%; height: 1.5px; pointer-events: none; opacity: 0; z-index: 3;
+  background: linear-gradient(90deg, rgba(217,70,239,0), rgba(232,121,249,0.9) 55%, #ffffff 100%);
+  filter: drop-shadow(0 0 4px rgba(232,121,249,0.9)); }
+.spark.t { top: 0; transform: translateX(-110%); }
+.spark.b { bottom: 0; transform: translateX(290%) scaleX(-1); background: linear-gradient(90deg, rgba(34,211,238,0), rgba(103,232,249,0.9) 55%, #ffffff 100%); filter: drop-shadow(0 0 4px rgba(34,211,238,0.9)); }
+.btn:hover .spark.t, .nav-ai-btn:hover .spark.t { animation: sparkR 0.8s cubic-bezier(0.35,0.1,0.2,1) 1; }
+.btn:hover .spark.b, .nav-ai-btn:hover .spark.b { animation: sparkL 0.8s cubic-bezier(0.35,0.1,0.2,1) 0.14s 1; }
+@keyframes sparkR { 0% { transform: translateX(-110%); opacity: 0; } 18%, 80% { opacity: 1; } 100% { transform: translateX(290%); opacity: 0; } }
+@keyframes sparkL { 0% { transform: translateX(290%) scaleX(-1); opacity: 0; } 18%, 80% { opacity: 1; } 100% { transform: translateX(-110%) scaleX(-1); opacity: 0; } }
+
+.neuro-bg { position: absolute; inset: 0; overflow: hidden; z-index: -1; pointer-events: none; max-width: none !important; margin: 0 !important; }
+.neuro-bg svg { position: absolute; opacity: 0; transition: opacity 2.4s ease; overflow: visible; }
+.neuro-bg.on svg { opacity: var(--no, 0.3); }
+.neuro-bg .imp { filter: drop-shadow(0 0 5px #e879f9); }
+
+.r-card-icon svg, .project-card-icon svg { transition: filter 0.5s ease, transform 0.6s cubic-bezier(0.16,1,0.3,1); }
+.r-card:hover .r-card-icon svg, .project-card:hover .project-card-icon svg { filter: drop-shadow(0 0 9px rgba(217,70,239,0.75)); transform: scale(1.08); }
+
+/* click: a few short jagged filaments of light jump out of the point, like a synapse firing */
+.zap { position: fixed; width: 96px; height: 96px; margin: -48px 0 0 -48px; pointer-events: none; z-index: 9999; overflow: visible; }
+.zap path { fill: none; stroke-width: 0.8; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 100; stroke-dashoffset: 100; opacity: 0; animation: zapRun 0.65s cubic-bezier(0.3,0.6,0.3,1) forwards; }
+.zap path.m { stroke: #e9b8fb; filter: drop-shadow(0 0 2px rgba(217,70,239,0.6)); }
+.zap path.c { stroke: #a9e9f5; filter: drop-shadow(0 0 2px rgba(34,211,238,0.55)); }
+.zap-core { fill: #f5d0fe; filter: drop-shadow(0 0 4px rgba(232,121,249,0.7)); transform-box: fill-box; transform-origin: center; animation: zapCore 0.6s ease-out forwards; }
+@keyframes zapRun { 0% { stroke-dashoffset: 100; opacity: 0; } 20% { opacity: 0.6; } 55% { stroke-dashoffset: 0; opacity: 0.6; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes zapCore { 0% { transform: scale(0.6); opacity: 0.75; } 100% { transform: scale(1.8); opacity: 0; } }
+
+/* the page as a nerve fibre: the signal jumps from node to node as you scroll */
+.axon { position: fixed; left: 20px; top: 50%; transform: translateY(-50%); z-index: 40; display: flex; flex-direction: column; align-items: center; opacity: 0; pointer-events: none; transition: opacity 0.6s ease; }
+.axon.show { opacity: 1; pointer-events: auto; }
+.axon svg { display: block; overflow: visible; }
+.axon-seg { position: relative; width: 4px; height: 28px; border-radius: 4px; background: rgba(167,139,250,0.16); margin: 2px 0; overflow: hidden; }
+.axon-seg::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(180deg, #d946ef, #8b5cf6, #22d3ee); transform: scaleY(var(--f, 0)); transform-origin: top; }
+.axon-node { position: relative; width: 14px; height: 12px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; }
+.axon-node::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: rgba(240,234,248,0.28); transition: background 0.4s, box-shadow 0.4s, transform 0.4s; }
+.axon-node.lit::before { background: #c4b5fd; }
+.axon-node.active::before { background: #fff; box-shadow: 0 0 10px #e879f9, 0 0 22px rgba(34,211,238,0.6); transform: scale(1.3); }
+.axon-node.fire::after { content: ''; position: absolute; left: 50%; top: 50%; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; border: 1px solid rgba(232,121,249,0.9); animation: axonFire 0.9s ease-out 1; }
+@keyframes axonFire { from { transform: scale(0.3); opacity: 1; } to { transform: scale(1.4); opacity: 0; } }
+.axon-node span { position: absolute; left: 22px; top: 50%; transform: translate(-4px, -50%); white-space: nowrap; font-family: 'Montserrat', sans-serif; font-size: 0.6rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(240,234,248,0.9); background: rgba(14,5,32,0.8); padding: 0.25rem 0.55rem; border-radius: 4px; opacity: 0; transition: opacity 0.3s, transform 0.3s; pointer-events: none; }
+.axon-node:hover span, .axon-node:focus-visible span { opacity: 1; transform: translate(0, -50%); }
+@media (max-width: 1180px) { .axon { display: none; } }
+
+/* an action potential: the trace of a single neuron firing, drawn once beside each section label */
+.spike { width: 46px; height: 13px; margin-left: 0.8rem; flex: none; vertical-align: middle; overflow: visible; }
+.spike path { fill: none; stroke: url(#spikeGrad); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 100; stroke-dashoffset: 100; }
+.spike.fired path { animation: spikeDraw 1.1s cubic-bezier(0.4,0,0.2,1) 0.3s forwards; }
+@keyframes spikeDraw { to { stroke-dashoffset: 0; } }
+
+@media (max-width: 768px) { .neuro-bg { display: none; } }
+
+/* ============================================================
+   PHONE — readable type, finger-sized targets
+   ============================================================ */
+@media (max-width: 768px) {
+  /* nothing that carries meaning below about 11px */
+  .s-label { font-size: 0.76rem; }
+  .s-label .num { font-size: 0.7rem; }
+  .r-card p, .project-card p { font-size: 1rem; line-height: 1.7; }
+  .pub-journal { font-size: 0.84rem; }
+  .pub-detail, .pub-detail-inner, .pub-detail p { font-size: 0.94rem; line-height: 1.65; }
+  .pub-tag { font-size: 0.76rem; }
+  .pub-item.expanded .pub-detail { max-height: 420px; }
+  .talk-type { font-size: 0.76rem; }
+  .talk .venue { font-size: 0.92rem; }
+  .btn { font-size: 0.82rem; }
+  .scroll-hint span { font-size: 0.72rem; }
+  /* the years were almost invisible on the purple cards */
+  .pub-year, .talk .date { font-size: 0.8rem; color: rgba(232,121,249,0.82); }
+  /* finger-sized touch targets (44px) without changing how things look */
+  .nav-toggle::before { content: ''; position: absolute; inset: -12px -8px; }
+  .social-row-min .soc-mini { width: 44px; height: 44px; }
+  .social-row-min { gap: 0.6rem; flex-wrap: wrap; }
+  .contact-email { position: relative; display: inline-block; }
+  .contact-email::after { content: ''; position: absolute; inset: -14px -10px; }
+  /* the back-to-top button sat on top of card text */
+  .back-to-top { width: 40px; height: 40px; right: 12px; bottom: 12px; background: rgba(42,22,80,0.72); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+  /* footer line: stack the three parts instead of leaving a stray dot at a line end */
+  .f-line span { display: block; }
+  .f-line i { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .spark { display: none; }
+  .neuro-bg .imp { display: none; }
+  .spike path { stroke-dashoffset: 0; animation: none !important; }
+  .axon-node.fire::after { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- Page Loader -->
+<div class="page-loader" id="pageLoader">
+  <div class="loader-content">
+    <div class="loader-brand">BrainToBrain</div>
+    <div class="loader-bar"><div class="loader-bar-inner"></div></div>
+  </div>
+</div>
+
+<!-- Film Grain -->
+<div class="film-grain"></div>
+
+<!-- Sparkle Particles Canvas -->
+<canvas id="neural-canvas"></canvas>
+
+<!-- Ambient Orbs -->
+<div class="ambient">
+  <div class="orb o1"></div>
+  <div class="orb o2"></div>
+  <div class="orb o3"></div>
+</div>
+
+<!-- Mobile Nav Overlay -->
+<div class="mobile-nav" id="mobileNav">
+  <a href="#about" class="mobile-nav-link">Rólam</a>
+  <a href="#research" class="mobile-nav-link">Kutatás</a>
+  <a href="#publications" class="mobile-nav-link">Publikációk</a>
+  <a href="#talks" class="mobile-nav-link">Előadások</a>
+  <a href="#contact" class="mobile-nav-link">Kapcsolat</a>
+  <a href="/neurolab/?open=chat" class="mobile-nav-link" style="color:#f0abfc;font-weight:600;">AI Asszisztens</a>
+</div>
+
+<!-- NAV — Glassmorphism -->
+<nav id="navbar">
+  <a class="nav-brand" href="#">
+    <img src="/images/anna-logo-v4.png" alt="BrainToBrain" style="height:56px;width:auto;display:block;">
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">Rólam</a></li>
+    <li><a href="#research">Kutatás</a></li>
+    <li><a href="#publications">Publikációk</a></li>
+    <li><a href="#talks">Előadások</a></li>
+    <li><a href="#contact">Kapcsolat</a></li>
+  </ul>
+  <a class="nav-ai-btn" href="/neurolab/?open=chat">AI Asszisztens</a>
+  <button class="nav-toggle" id="navToggle" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+
+<section class="hero" id="heroSection">
+
+  <!-- Brain: points of light on a real brain surface -->
+  <canvas class="brain-canvas" id="brainCanvas" aria-hidden="true"></canvas>
+
+  <!-- SVG Grid Pattern -->
+  <svg class="hero-grid-svg" xmlns="http://www.w3.org/2000/svg">
+    <defs><pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse">
+      <path d="M 60 0 L 0 0 0 60" fill="none" stroke="rgba(217,70,239,0.06)" stroke-width="0.5"/>
+    </pattern></defs>
+    <rect width="100%" height="100%" fill="url(#grid)"/>
+  </svg>
+
+  <!-- Gradient Overlays -->
+  <div class="hero-gradient-overlay"></div>
+
+  <!-- Floating Elements -->
+  <div class="hero-floating">
+    <div class="hero-float-dot" style="width:6px;height:6px;background:rgba(167,139,250,0.3);top:18%;left:12%;--dur:7s;--dx:20px;--dy:-25px;--dx2:-15px;--dy2:30px;--dx3:25px;--dy3:-18px;"></div>
+    <div class="hero-float-dot" style="width:4px;height:4px;background:rgba(217,70,239,0.25);top:32%;right:18%;--dur:9s;--dx:-18px;--dy:22px;--dx2:12px;--dy2:-28px;--dx3:-20px;--dy3:15px;"></div>
+    <div class="hero-float-dot" style="width:5px;height:5px;background:rgba(34,211,238,0.2);bottom:28%;left:22%;--dur:11s;--dx:15px;--dy:18px;--dx2:-22px;--dy2:-15px;--dx3:18px;--dy3:20px;"></div>
+    <div class="hero-float-dot" style="width:3px;height:3px;background:rgba(167,139,250,0.3);top:55%;right:10%;--dur:8s;--dx:-12px;--dy:-20px;--dx2:18px;--dy2:25px;--dx3:-15px;--dy3:-12px;"></div>
+    <div class="hero-float-dot" style="width:5px;height:5px;background:rgba(217,70,239,0.2);bottom:18%;right:30%;--dur:10s;--dx:22px;--dy:-15px;--dx2:-18px;--dy2:20px;--dx3:12px;--dy3:-22px;"></div>
+  </div>
+
+  <!-- Hero Content -->
+  <div class="hero-content" id="heroContent">
+    <div class="hero-mark" id="heroMark">
+      <img src="/images/anna-fej-anim.svg" alt="" style="height:165px;width:auto;display:block;margin:0 auto 1.6rem;opacity:0.9;filter:drop-shadow(0 0 36px rgba(34,211,238,0.22));">
+    </div>
+    <div class="hero-byline" id="heroByline">Abbas Anna Anoir</div>
+    <h1 id="heroTitle">
+      <span class="word grad">BrainToBrain</span>
+    </h1>
+    <div class="hero-tagline" id="heroTagline">
+      <span class="word">A</span>
+      <span class="word">kíváncsiság</span>
+      <span class="word">az</span>
+      <span class="word">első</span>
+      <span class="word">lépés</span>
+      <span class="word">a</span>
+      <span class="word">megértés</span>
+      <span class="word">felé.</span>
+    </div>
+    <div class="hero-cta">
+      <a href="/neurolab" target="_blank" class="btn btn-grad">NeuroLab</a>
+      <a href="/kviz" target="_blank" class="btn btn-outline">Kvíz &rarr;</a>
+    </div>
+  </div>
+  <div class="scroll-hint"><span>Felfedezés</span><div class="bar"></div></div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-grid">
+    <div class="about-text reveal-left">
+      <div class="s-label"><span class="num">01</span> Rólam</div>
+      <h2 class="s-title" data-hover-text>Abbas Anna Anoir</h2>
+      <p style="margin-top:1.5rem"><strong>A Semmelweis Egyetem PhD hallgatójaként</strong> a neurodegeneratív betegségek &mdash; különösen a Huntington-kór &mdash; kutatásával foglalkozom. Munkám során bőrsejteket alakítunk át idegsejtekké, hogy rajtuk teszteljünk gyógyszerjelölteket.</p>
+      <p>Hiszek abban, hogy a tudományos eredményeknek a lehető leggyorsabban el kell jutniuk a gyakorlatba &mdash; mert nem mindegy, hogyan és meddig élünk. Ezért vállalom, hogy a kutatás világát közelebb hozzam mindenkihez.</p>
+      <p>Rendszeresen tartok előadásokat, részt veszek kerekasztal-beszélgetéseken és tudomány-kommunikációs programokban &mdash; a Brain Bar fesztiváltól az AIPM konferenciáig.</p>
+
+      <div class="social-row-min" aria-label="Anna a közösségi médiában">
+        <a href="https://www.facebook.com/p/Abbas-Anna-Brain-To-Brain-61577872302727/" class="soc-mini" target="_blank" rel="noopener" aria-label="Facebook">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+        </a>
+        <a href="https://www.instagram.com/braintobrain.channel/" class="soc-mini" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C8.74 0 8.333.015 7.053.072 5.775.132 4.905.333 4.14.63c-.789.306-1.459.717-2.126 1.384S.935 3.35.63 4.14C.333 4.905.131 5.775.072 7.053.012 8.333 0 8.74 0 12s.015 3.667.072 4.947c.06 1.277.261 2.148.558 2.913.306.788.717 1.459 1.384 2.126.667.666 1.336 1.079 2.126 1.384.766.296 1.636.499 2.913.558C8.333 23.988 8.74 24 12 24s3.667-.015 4.947-.072c1.277-.06 2.148-.262 2.913-.558.788-.306 1.459-.718 2.126-1.384.666-.667 1.079-1.335 1.384-2.126.296-.765.499-1.636.558-2.913.06-1.28.072-1.687.072-4.947s-.015-3.667-.072-4.947c-.06-1.277-.262-2.149-.558-2.913-.306-.789-.718-1.459-1.384-2.126C21.319 1.347 20.651.935 19.86.63c-.765-.297-1.636-.499-2.913-.558C15.667.012 15.26 0 12 0zm0 2.16c3.203 0 3.585.016 4.85.071 1.17.055 1.805.249 2.227.415.562.217.96.477 1.382.896.419.42.679.819.896 1.381.164.422.36 1.057.413 2.227.057 1.266.07 1.646.07 4.85s-.015 3.585-.074 4.85c-.061 1.17-.256 1.805-.421 2.227-.224.562-.479.96-.899 1.382-.419.419-.824.679-1.38.896-.42.164-1.065.36-2.235.413-1.274.057-1.649.07-4.859.07-3.211 0-3.586-.015-4.859-.074-1.171-.061-1.816-.256-2.236-.421-.569-.224-.96-.479-1.379-.899-.421-.419-.69-.824-.9-1.38-.165-.42-.359-1.065-.42-2.235-.045-1.26-.061-1.649-.061-4.844 0-3.196.016-3.586.061-4.861.061-1.17.255-1.814.42-2.234.21-.57.479-.96.9-1.381.419-.419.81-.689 1.379-.898.42-.166 1.051-.361 2.221-.421 1.275-.045 1.65-.06 4.859-.06l.045.03zm0 3.678c-3.405 0-6.162 2.76-6.162 6.162 0 3.405 2.76 6.162 6.162 6.162 3.405 0 6.162-2.76 6.162-6.162 0-3.405-2.76-6.162-6.162-6.162zM12 16c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4zm7.846-10.405c0 .795-.646 1.44-1.44 1.44-.795 0-1.44-.646-1.44-1.44 0-.794.646-1.439 1.44-1.439.793-.001 1.44.645 1.44 1.439z"/></svg>
+        </a>
+        <a href="https://www.youtube.com/@abbasannaanoir" class="soc-mini" target="_blank" rel="noopener" aria-label="YouTube">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+        </a>
+        <a href="https://www.tiktok.com/@anna.anoir" class="soc-mini" target="_blank" rel="noopener" aria-label="TikTok">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+        </a>
+        <a href="https://hu.linkedin.com/in/anna-anoir-abbas-8b0462267" class="soc-mini" target="_blank" rel="noopener" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="about-photo reveal-right">
+      <div class="anna-photo-frame">
+        <img src="/images/anna-portrait-1100.jpg" alt="Abbas Anna Anoir" width="1071" height="1500" loading="lazy" decoding="async" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESEARCH -->
+<section class="research" id="research">
+  <div class="reveal">
+    <div class="s-label"><span class="num">02</span> Kutatási területek</div>
+    <h2 class="s-title" data-hover-text>Aminek szentelem<br>a napjaimat</h2>
+  </div>
+  <div class="research-cards stagger">
+    <div class="r-card-wrapper glow-card reveal" style="--i:0">
+      <div class="r-card" data-3d-card>
+        <div class="r-card-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="url(#grad-dna)" stroke-width="1.5" stroke-linecap="round"><defs><linearGradient id="grad-dna" gradientUnits="userSpaceOnUse" x1="2" y1="2" x2="22" y2="22"><stop offset="0%" stop-color="#d946ef"/><stop offset="100%" stop-color="#22d3ee"/></linearGradient></defs><path d="M2 15c6.667-6 13.333 0 20-6"/><path d="M9 22c1.798-1.998 2.518-3.995 2.807-5.993"/><path d="M15 2c-1.798 1.998-2.518 3.995-2.807 5.993"/><path d="M17 6l-2.5 2.5"/><path d="M14 8l-1 1"/><path d="M7 18l2.5-2.5"/><path d="M3.5 14.5l.5-.5"/><path d="M20 9l.5-.5"/><path d="M2 9c6.667 6 13.333 0 20 6"/></svg></div>
+        <h3>Neurodegeneratív betegségek</h3>
+        <p>A Huntington-kór és más, az idegsejtek pusztulásával járó betegségek molekuláris mechanizmusainak feltárása, különös tekintettel az autofágia szerepére.</p>
+      </div>
+    </div>
+    <div class="r-card-wrapper glow-card reveal" style="--i:1">
+      <div class="r-card" data-3d-card>
+        <div class="r-card-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="url(#grad-micro)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="grad-micro" gradientUnits="userSpaceOnUse" x1="2" y1="2" x2="22" y2="22"><stop offset="0%" stop-color="#e879f9"/><stop offset="100%" stop-color="#a78bfa"/></linearGradient></defs><path d="M6 18h8"/><path d="M3 22h18"/><path d="M14 22a7 7 0 1 0 0-14h-1"/><path d="M9 14h2"/><path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z"/><path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3"/></svg></div>
+        <h3>Indukált neuronok</h3>
+        <p>Betegek bőrsejtjeiből közvetlenül idegsejteket hozunk létre, amelyeken gyógyszerjelölteket tesztelünk &mdash; a személyre szabott orvoslás irányába mutató úttörő módszer.</p>
+      </div>
+    </div>
+    <div class="r-card-wrapper glow-card reveal" style="--i:2">
+      <div class="r-card" data-3d-card>
+        <div class="r-card-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="url(#grad-brain)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="grad-brain" gradientUnits="userSpaceOnUse" x1="2" y1="2" x2="22" y2="22"><stop offset="0%" stop-color="#22d3ee"/><stop offset="100%" stop-color="#818cf8"/></linearGradient></defs><path d="M12 2a5 5 0 0 0-4.78 3.5A3.5 3.5 0 0 0 4 9a4 4 0 0 0 .5 7.5A3.5 3.5 0 0 0 8 20h1.05a3.5 3.5 0 0 0 2.95-1.62V22"/><path d="M12 2a5 5 0 0 1 4.78 3.5A3.5 3.5 0 0 1 20 9a4 4 0 0 1-.5 7.5A3.5 3.5 0 0 1 16 20h-1.05a3.5 3.5 0 0 1-2.95-1.62"/><path d="M8 9h.01"/><path d="M16 9h.01"/><path d="M12 13.5V10"/></svg></div>
+        <h3>Az agy öregedése</h3>
+        <p>Az agy sejttípusok és a hosszú élet kapcsolatának kutatása &mdash; hogyan öregszik az agyunk, és mit tehetünk, hogy ez ne legyen egyenlő a leépüléssel?</p>
+      </div>
+    </div>
+    <div class="r-card-wrapper glow-card reveal" style="--i:3">
+      <div class="r-card" data-3d-card>
+        <div class="r-card-icon">
+          <img src="/images/anna-logo-v2.png" alt="BrainToBrain" style="width:32px;height:32px;object-fit:contain;display:block;">
+        </div>
+        <h3>Brain to Brain Channel</h3>
+        <p>Online tudománykommunikáció &mdash; kutatási eredmények, kísérletek és sztorik a laborból, érthetően és hitelesen, mindig a tényekre építve.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PUBLICATIONS -->
+<section class="publications" id="publications">
+  <div class="reveal">
+    <div class="s-label"><span class="num">03</span> Publikációk</div>
+    <h2 class="s-title" data-hover-text>Válogatott<br>tudományos munkák</h2>
+  </div>
+  <div class="pub-list">
+    <div class="pub-item reveal" data-expandable>
+      <span class="pub-year">2025</span>
+      <div>
+        <div class="pub-title">Phosphoproteomic profiling reveals post-translational dysregulation in Huntington's disease patient-derived neurons</div>
+        <div class="pub-journal">Semmelweis Egyetem &middot; Karolina Pircs Lab</div>
+        <div class="pub-detail">
+          <div class="pub-detail-inner">
+            Foszfoproteomikai profilozással tártuk fel a Huntington-kórban szerepet játszó fehérjék poszt-transzlációs módosításainak változásait beteg-specifikus neuronokban.
+            <div class="pub-tags">
+              <span class="pub-tag">Phosphoproteomics</span>
+              <span class="pub-tag">Huntington</span>
+              <span class="pub-tag">iPSC neurons</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <span class="pub-arrow">&rsaquo;</span>
+    </div>
+
+    <div class="pub-item reveal" data-expandable>
+      <span class="pub-year">2024</span>
+      <div>
+        <div class="pub-title">Felodipine efficiency analysis on induced neurons derived from Huntington's disease (FELL-HD clinical trial patients)</div>
+        <div class="pub-journal">Conference Paper &middot; Autofágia és gyógyszerjelöltek</div>
+        <div class="pub-detail">
+          <div class="pub-detail-inner">
+            A felodipin hatékonyságának vizsgálata Huntington-kóros betegek bőrsejtjeiből közvetlenül átprogramozott neuronjaiban a FELL-HD klinikai vizsgálat résztvevőinek mintáin.
+            <div class="pub-tags">
+              <span class="pub-tag">Felodipine</span>
+              <span class="pub-tag">Autophagy</span>
+              <span class="pub-tag">Clinical Trial</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <span class="pub-arrow">&rsaquo;</span>
+    </div>
+
+    <div class="pub-item reveal" data-expandable>
+      <span class="pub-year">2022</span>
+      <div>
+        <div class="pub-title">Studying the effect of cariprazine in induced neurons directly reprogrammed from HD patient's fibroblasts</div>
+        <div class="pub-journal">Conference Paper &middot; Dopaminerg rendszer és HD</div>
+        <div class="pub-detail">
+          <div class="pub-detail-inner">
+            A cariprazin hatásának tanulmányozása közvetlenül Huntington-kóros betegek fibroblasztjaiból átprogramozott neuronokban, különös tekintettel a dopaminerg jelátviteli utakra.
+            <div class="pub-tags">
+              <span class="pub-tag">Cariprazine</span>
+              <span class="pub-tag">Dopaminergic</span>
+              <span class="pub-tag">Direct Reprogramming</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <span class="pub-arrow">&rsaquo;</span>
+    </div>
+
+    <div class="pub-item reveal">
+      <span class="pub-year">&mdash;</span>
+      <div>
+        <div class="pub-title">+ 6 további publikáció a neurodegeneratív betegségek, autofágia és sejtbiológia területén</div>
+        <div class="pub-journal">ResearchGate &middot; MTMT &middot; Google Scholar</div>
+      </div>
+      <span class="pub-arrow">&rarr;</span>
+    </div>
+  </div>
+</section>
+
+<!-- TALKS -->
+<section class="talks" id="talks">
+  <div class="reveal">
+    <div class="s-label"><span class="num">04</span> Előadások &amp; Média</div>
+    <h2 class="s-title" data-hover-text>Ahol a tudomány<br>életre kel</h2>
+  </div>
+  <div class="talks-grid stagger">
+    <div class="talk reveal" style="--i:0">
+      <div class="talk-type">Fesztivál</div>
+      <h3>A felejtés ára &mdash; Az idősödő társadalom kihívásai</h3>
+      <div class="venue">Brain Bar Budapest</div>
+      <div class="date">2025</div>
+    </div>
+    <div class="talk reveal" style="--i:1">
+      <div class="talk-type">Konferencia</div>
+      <h3>AIPM Konferencia &mdash; Kognitív kihívások és gondozás</h3>
+      <div class="venue">Az idősödő társadalom támogatása</div>
+      <div class="date">2025</div>
+    </div>
+    <div class="talk reveal" style="--i:2">
+      <div class="talk-type">Kerekasztal</div>
+      <h3>Nők a tudományban</h3>
+      <div class="venue">Science Expo</div>
+      <div class="date">2025</div>
+    </div>
+    <div class="talk reveal" style="--i:3">
+      <div class="talk-type">Videósorozat</div>
+      <h3>Hivatásból egészség &mdash; A neurobiológiai kutatás kulisszái</h3>
+      <div class="venue">Semmelweis Egyetem</div>
+      <div class="date">2025</div>
+    </div>
+  </div>
+</section>
+
+<!-- BRAINTOBRAIN PROJECTS -->
+<section class="projects" id="projects">
+  <div class="reveal">
+    <div class="s-label"><span class="num">05</span> BrainToBrain Projektek</div>
+    <h2 class="s-title" data-hover-text>Fedezd fel a<br>további platformokat</h2>
+  </div>
+  <div class="projects-grid stagger">
+    <div class="project-card-wrapper glow-card">
+    <a href="/kviz" target="_blank" class="project-card reveal link-preview-trigger" style="--i:0">
+      <div class="project-card-icon"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#d946ef" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="grad-quiz" gradientUnits="userSpaceOnUse" x1="2" y1="2" x2="22" y2="22"><stop offset="0%" stop-color="#d946ef"/><stop offset="50%" stop-color="#8b5cf6"/><stop offset="100%" stop-color="#22d3ee"/></linearGradient></defs><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></div>
+      <h3>Mennyit tudsz az agyadról? &mdash; Kvíz</h3>
+      <p>Teszteld a tudásod az agyról, az idegrendszerről és a neurobiológia legérdekesebb kérdéseiről egy interaktív kvíz segítségével!</p>
+      <span class="card-link">Kipróbálom &rarr;</span>
+      <div class="link-preview-card">
+        <img src="https://api.microlink.io/?url=https%3A%2F%2Fbraintobrainchannel.com%2Fkviz&screenshot=true&meta=false&embed=screenshot.url&colorScheme=dark&viewport.isMobile=true&viewport.deviceScaleFactor=1&viewport.width=600&viewport.height=375" alt="Preview" loading="lazy">
+        <div class="preview-url">braintobrainchannel.com/kviz</div>
+      </div>
+    </a>
+    </div>
+    <div class="project-card-wrapper glow-card">
+    <a href="/neurolab" target="_blank" class="project-card reveal link-preview-trigger" style="--i:1">
+      <div class="project-card-icon"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="url(#grad-neuro)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="grad-neuro" gradientUnits="userSpaceOnUse" x1="2" y1="2" x2="22" y2="22"><stop offset="0%" stop-color="#d946ef"/><stop offset="50%" stop-color="#8b5cf6"/><stop offset="100%" stop-color="#22d3ee"/></linearGradient></defs><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+      <h3>NeuroLab AI Platform</h3>
+      <p>Mesterséges intelligenciával támogatott neurobiológiai platform &mdash; kutatás, tanulás és felfedezés egy helyen.</p>
+      <span class="card-link">Megnyitás &rarr;</span>
+      <div class="link-preview-card">
+        <img src="https://api.microlink.io/?url=https%3A%2F%2Fbraintobrainchannel.com%2Fneurolab&screenshot=true&meta=false&embed=screenshot.url&colorScheme=dark&viewport.isMobile=true&viewport.deviceScaleFactor=1&viewport.width=600&viewport.height=375" alt="Preview" loading="lazy">
+        <div class="preview-url">braintobrainchannel.com/neurolab</div>
+      </div>
+    </a>
+    </div>
+  </div>
+</section>
+
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="reveal">
+    <div class="divider"></div>
+    <div class="s-label" data-no-spike style="justify-content:center;margin:0 auto"><span class="num">06</span> Kapcsolat</div>
+    <div class="contact-inner">
+      <h2 class="s-title" data-hover-text>Keress bátran</h2>
+      <p class="contact-desc">Előadás, interjú, együttműködés vagy bármi más ötlet &mdash; szívesen hallok róla.</p>
+
+      <div class="form-submit" style="margin-top:2.5rem">
+        <a href="mailto:abbas.anna@semmelweis.hu" class="btn btn-grad">Üzenet küldése &rarr;</a>
+      </div>
+
+      <a href="mailto:abbas.anna@semmelweis.hu" class="contact-email" style="margin-top:2rem;display:inline-block">abbas.anna@semmelweis.hu</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div style="display:flex;flex-direction:column;align-items:center;gap:1.4rem;padding:2rem 1rem;">
+    <img src="/images/anna-fej-anim.svg" alt="" style="height:120px;width:auto;display:block;opacity:0.85;filter:drop-shadow(0 0 24px rgba(34,211,238,0.18));">
+    <p class="f-line" style="margin:0;color:var(--text-mid);font-size:0.85rem;letter-spacing:0.05em;text-align:center;line-height:1.9;">
+      <span>&copy; 2026 BrainToBrain</span><i style="font-style:normal"> &nbsp;&middot;&nbsp; </i><span>Abbas Anna Anoir</span><i style="font-style:normal"> &nbsp;&middot;&nbsp; </i><span>Minden jog fenntartva.</span>
+    </p>
+  </div>
+</footer>
+
+<!-- Back to Top -->
+<button class="back-to-top" id="backToTop" aria-label="Visszatérés a tetejére">&uarr;</button>
+
+<!-- ============================================================
+     JAVASCRIPT
+     ============================================================ -->
+<script>
+(function() {
+  'use strict';
+
+  /* ---- Page Loader: vár a fontokra, hogy ne legyen FOUT ---- */
+  function hideLoader(){
+    var el = document.getElementById('pageLoader');
+    if (el) el.classList.add('loaded');
+  }
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(hideLoader);
+  } else {
+    if (document.readyState === 'complete') { hideLoader(); }
+    else { window.addEventListener('load', hideLoader); }
+  }
+  // Failsafe: max 1.2s, akkor is megjelenítjük
+  setTimeout(hideLoader, 1200);
+
+  /* ---- Mobile Nav ---- */
+  var navToggle = document.getElementById('navToggle');
+  var mobileNav = document.getElementById('mobileNav');
+
+  navToggle.addEventListener('click', function() {
+    navToggle.classList.toggle('active');
+    mobileNav.classList.toggle('open');
+    document.body.style.overflow = mobileNav.classList.contains('open') ? 'hidden' : '';
+  });
+
+  document.querySelectorAll('.mobile-nav-link').forEach(function(link) {
+    link.addEventListener('click', function() {
+      navToggle.classList.remove('active');
+      mobileNav.classList.remove('open');
+      document.body.style.overflow = '';
+    });
+  });
+
+  /* ---- Navbar scroll (glassmorphism) ---- */
+  var navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', function() {
+    navbar.classList.toggle('scrolled', window.scrollY > 50);
+  }, { passive: true });
+
+  /* ---- Smooth scroll for anchor links ---- */
+  document.querySelectorAll('a[href^="#"]').forEach(function(a) {
+    a.addEventListener('click', function(e) {
+      e.preventDefault();
+      var target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  /* ---- SCROLL REVEAL with IntersectionObserver + stagger ---- */
+  var revealElements = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale');
+  var revealObserver = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        var delay = entry.target.style.getPropertyValue('--i');
+        var ms = delay ? parseInt(delay) * 120 : 0;
+        setTimeout(function() {
+          entry.target.classList.add('vis');
+        }, ms);
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, {
+    threshold: 0.08,
+    rootMargin: '0px 0px -50px 0px'
+  });
+
+  revealElements.forEach(function(el) {
+    revealObserver.observe(el);
+  });
+
+  /* ---- Word-by-word Animation ---- */
+  var allWords = document.querySelectorAll('.hero .word');
+  var baseDelay = 300; // start quickly
+  var staggerMs = 30;
+
+  window.addEventListener('load', function() {
+    setTimeout(function() {
+      allWords.forEach(function(word, i) {
+        setTimeout(function() {
+          word.classList.add('animate');
+        }, i * staggerMs);
+      });
+    }, baseDelay);
+  });
+
+
+  /* ---- Click: a small synaptic discharge ---- */
+  var calmClick = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.addEventListener('click', function(e) {
+    if (calmClick) return;
+    var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', '-48 -48 96 96'); svg.setAttribute('class', 'zap'); svg.setAttribute('aria-hidden', 'true');
+    svg.style.left = e.clientX + 'px'; svg.style.top = e.clientY + 'px';
+    var n = 3 + Math.floor(Math.random() * 2), a0 = Math.random() * 6.283, html = '<circle r="1.3" class="zap-core"/>';
+    for (var i = 0; i < n; i++) {
+      var a = a0 + i / n * 6.283 + (Math.random() - 0.5) * 0.7, len = 7 + Math.random() * 9, steps = 3, d = 'M0 0', x = 0, y = 0;
+      for (var k = 1; k <= steps; k++) {
+        var r = len * k / steps, jit = (Math.random() - 0.5) * 3.2;
+        x = Math.cos(a) * r - Math.sin(a) * jit; y = Math.sin(a) * r + Math.cos(a) * jit;
+        d += 'L' + x.toFixed(1) + ' ' + y.toFixed(1);
+      }
+      html += '<path pathLength="100" d="' + d + '" class="' + (i % 2 ? 'c' : 'm') + '" style="animation-delay:' + Math.floor(Math.random() * 70) + 'ms"/>';
+    }
+    svg.innerHTML = html;
+    document.body.appendChild(svg);
+    setTimeout(function(){ svg.remove(); }, 800);
+  });
+
+  /* ---- Hero Content Fade on Scroll ---- */
+  var heroContent = document.getElementById('heroContent');
+  window.addEventListener('scroll', function() {
+    var opacity = 1 - Math.min(window.pageYOffset / 400, 1);
+    heroContent.style.opacity = opacity;
+  }, { passive: true });
+
+  /* ---- ANIMATED NUMBER COUNTERS (spring-physics style) ---- */
+  var statNums = document.querySelectorAll('.stat-num[data-count]');
+
+  function animateNumber(el) {
+    var target = parseInt(el.getAttribute('data-count'));
+    var duration = target > 100 ? 2000 : 1200;
+    var startTime = null;
+
+    function springEase(t) {
+      // Damped spring: overshoot then settle
+      var omega = 8;
+      var zeta = 0.6;
+      return 1 - Math.exp(-zeta * omega * t) * Math.cos(omega * Math.sqrt(1 - zeta * zeta) * t);
+    }
+
+    function step(timestamp) {
+      if (!startTime) startTime = timestamp;
+      var elapsed = timestamp - startTime;
+      var progress = Math.min(elapsed / duration, 1);
+      var eased = springEase(progress);
+      var current = Math.round(eased * target);
+      el.textContent = current;
+      if (progress < 1) {
+        requestAnimationFrame(step);
+      } else {
+        el.textContent = target;
+      }
+    }
+
+    requestAnimationFrame(step);
+  }
+
+  var statsObserver = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        animateNumber(entry.target);
+        statsObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.5 });
+
+  statNums.forEach(function(el) {
+    statsObserver.observe(el);
+  });
+
+  /* ---- 3D CARD EFFECT for Research ---- */
+  var cards3D = document.querySelectorAll('[data-3d-card]');
+
+  cards3D.forEach(function(card) {
+    card.addEventListener('mousemove', function(e) {
+      var rect = card.getBoundingClientRect();
+      var x = e.clientX - rect.left;
+      var y = e.clientY - rect.top;
+      var centerX = rect.width / 2;
+      var centerY = rect.height / 2;
+
+      var rotateX = ((y - centerY) / centerY) * -3;
+      var rotateY = ((x - centerX) / centerX) * 3;
+
+      card.style.transform = 'rotateX(' + rotateX + 'deg) rotateY(' + rotateY + 'deg)';
+      card.style.setProperty('--mouse-x', (x / rect.width * 100) + '%');
+      card.style.setProperty('--mouse-y', (y / rect.height * 100) + '%');
+    });
+
+    card.addEventListener('mouseleave', function() {
+      card.style.transform = 'rotateX(0deg) rotateY(0deg)';
+      card.style.transition = 'transform 0.6s cubic-bezier(0.16,1,0.3,1)';
+      setTimeout(function() {
+        card.style.transition = '';
+      }, 600);
+    });
+
+    card.addEventListener('mouseenter', function() {
+      card.style.transition = 'transform 0.25s cubic-bezier(0.16,1,0.3,1)';
+    });
+  });
+
+  /* ---- Glowing cursor-follow effect ---- */
+  document.querySelectorAll('.glow-card').forEach(function(card) {
+    card.addEventListener('mousemove', function(e) {
+      var rect = this.getBoundingClientRect();
+      this.style.setProperty('--glow-x', (e.clientX - rect.left) + 'px');
+      this.style.setProperty('--glow-y', (e.clientY - rect.top) + 'px');
+    });
+  });
+
+  /* ---- TEXT HOVER EFFECT for section titles ---- */
+  var hoverTexts = document.querySelectorAll('[data-hover-text]');
+
+  hoverTexts.forEach(function(el) {
+    el.addEventListener('mouseenter', function() {
+      el.classList.add('hover-active');
+    });
+    el.addEventListener('mouseleave', function() {
+      el.classList.remove('hover-active');
+    });
+    el.addEventListener('mousemove', function(e) {
+      var rect = el.getBoundingClientRect();
+      var x = e.clientX - rect.left;
+      var y = e.clientY - rect.top;
+      el.style.setProperty('--mx', x + 'px');
+      el.style.setProperty('--my', y + 'px');
+    });
+  });
+
+  /* ---- Back to Top ---- */
+  var backToTop = document.getElementById('backToTop');
+  window.addEventListener('scroll', function() {
+    backToTop.classList.toggle('visible', window.scrollY > 500);
+  }, { passive: true });
+
+  backToTop.addEventListener('click', function() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  /* ---- Expandable Publications ---- */
+  document.querySelectorAll('[data-expandable]').forEach(function(item) {
+    item.addEventListener('click', function() {
+      var wasExpanded = this.classList.contains('expanded');
+      document.querySelectorAll('.pub-item.expanded').forEach(function(el) {
+        el.classList.remove('expanded');
+      });
+      if (!wasExpanded) {
+        this.classList.add('expanded');
+      }
+    });
+  });
+
+  /* ---- SPARKLE PARTICLES — Lightweight Canvas Neural Network ---- */
+  var canvas = document.getElementById('neural-canvas');
+  var ctx = canvas.getContext('2d');
+  var particles = [];
+  var particleCount = 0;
+  var maxDist = 0;
+  var animFrame;
+  var dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+  var particleColors = [
+    { r: 255, g: 255, b: 255 },    // white
+    { r: 217, g: 70, b: 239 },     // magenta
+    { r: 34, g: 211, b: 238 },     // cyan
+    { r: 167, g: 139, b: 250 },    // purple
+    { r: 232, g: 121, b: 249 },    // magenta light
+  ];
+
+  function resizeCanvas() {
+    canvas.width = window.innerWidth * dpr;
+    canvas.height = window.innerHeight * dpr;
+    canvas.style.width = window.innerWidth + 'px';
+    canvas.style.height = window.innerHeight + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    var area = window.innerWidth * window.innerHeight;
+    particleCount = Math.min(Math.max(Math.floor(area / 18000), 40), 80);
+    maxDist = Math.min(window.innerWidth * 0.13, 160);
+
+    initParticles();
+  }
+
+  function initParticles() {
+    particles = [];
+    for (var i = 0; i < particleCount; i++) {
+      var color = particleColors[Math.floor(Math.random() * particleColors.length)];
+      particles.push({
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * window.innerHeight,
+        vx: (Math.random() - 0.5) * 0.25,
+        vy: (Math.random() - 0.5) * 0.25,
+        r: Math.random() * 1.8 + 0.4,
+        color: color,
+        opacity: Math.random() * 0.4 + 0.15,
+        opacityDir: (Math.random() - 0.5) * 0.003,
+        phase: Math.random() * Math.PI * 2
+      });
+    }
+  }
+
+  var frameCount = 0;
+
+  function drawParticles() {
+    ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+    frameCount++;
+
+    for (var i = 0; i < particles.length; i++) {
+      var p = particles[i];
+      p.x += p.vx;
+      p.y += p.vy;
+
+      // Subtle opacity animation
+      p.opacity += p.opacityDir;
+      if (p.opacity > 0.55 || p.opacity < 0.08) {
+        p.opacityDir *= -1;
+      }
+
+      // Wrap around
+      if (p.x < -10) p.x = window.innerWidth + 10;
+      if (p.x > window.innerWidth + 10) p.x = -10;
+      if (p.y < -10) p.y = window.innerHeight + 10;
+      if (p.y > window.innerHeight + 10) p.y = -10;
+
+      // Draw particle with glow
+      var c = p.color;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(' + c.r + ',' + c.g + ',' + c.b + ',' + p.opacity + ')';
+      ctx.fill();
+
+      // Soft glow for larger particles
+      if (p.r > 1.2) {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r * 3, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(' + c.r + ',' + c.g + ',' + c.b + ',' + (p.opacity * 0.1) + ')';
+        ctx.fill();
+      }
+
+      // Draw connections (neural network look)
+      for (var j = i + 1; j < particles.length; j++) {
+        var p2 = particles[j];
+        var dx = p.x - p2.x;
+        var dy = p.y - p2.y;
+        var dist = Math.sqrt(dx * dx + dy * dy);
+
+        if (dist < maxDist) {
+          var opacity = (1 - dist / maxDist) * 0.06;
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(p2.x, p2.y);
+          // Alternate line colors
+          var lc = (i + j) % 3 === 0 ? '217,70,239' : (i + j) % 3 === 1 ? '167,139,250' : '34,211,238';
+          ctx.strokeStyle = 'rgba(' + lc + ',' + opacity + ')';
+          ctx.lineWidth = 0.5;
+          ctx.stroke();
+        }
+      }
+    }
+
+    animFrame = requestAnimationFrame(drawParticles);
+  }
+
+  document.addEventListener('visibilitychange', function() {
+    if (document.hidden) {
+      cancelAnimationFrame(animFrame);
+    } else {
+      drawParticles();
+    }
+  });
+
+  resizeCanvas();
+  drawParticles();
+
+  var resizeTimer;
+  window.addEventListener('resize', function() {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(resizeCanvas, 200);
+  });
+
+})();
+</script>
+
+<canvas id="sparkleCanvas" style="position:fixed;inset:0;z-index:3;pointer-events:none;"></canvas>
+<script>
+(function(){var c=document.getElementById('sparkleCanvas'),x=c.getContext('2d'),p=[],s=[],w,h;
+function R(){w=c.width=innerWidth;h=c.height=innerHeight}R();addEventListener('resize',R);
+document.addEventListener('mousemove',function(e){m.x=e.clientX;m.y=e.clientY});
+var m={x:-1e3,y:-1e3};
+for(var i=0;i<18;i++)p.push({x:Math.random()*w,y:Math.random()*h,a:(Math.random()-.5)*.3,b:(Math.random()-.5)*.3,r:Math.random()*1.5+.5,q:Math.random()*6.28});
+for(var i=0;i<8;i++)s.push({x:Math.random()*w,y:Math.random()*h,a:(Math.random()-.5)*.15,b:-Math.random()*.3-.1,z:Math.random()*.8+.3,o:Math.random(),f:Math.random()*6.28,t:.02+Math.random()*.03,c:Math.random()>.5?1:0});
+function D(){x.clearRect(0,0,w,h);
+for(var i=0;i<s.length;i++){var e=s[i];e.x+=e.a;e.y+=e.b;e.f+=e.t;e.o=.3+Math.abs(Math.sin(e.f))*.7;
+if(e.y<-10){e.y=h+10;e.x=Math.random()*w}if(e.x<-10)e.x=w+10;if(e.x>w+10)e.x=-10;
+var r=e.c?217:34,g=e.c?70:211,b=e.c?239:238;
+x.save();x.globalAlpha=e.o*.25;x.strokeStyle='rgba('+r+','+g+','+b+',1)';x.lineWidth=.4;
+x.beginPath();x.moveTo(e.x-e.z,e.y);x.lineTo(e.x+e.z,e.y);x.moveTo(e.x,e.y-e.z);x.lineTo(e.x,e.y+e.z);x.stroke();
+x.beginPath();x.arc(e.x,e.y,e.z*1.2,0,6.28);x.fillStyle='rgba('+r+','+g+','+b+','+(e.o*.08)+')';x.fill();x.restore()}
+for(var i=0;i<p.length;i++){var n=p[i];n.x+=n.a;n.y+=n.b;n.q+=.02;
+if(n.x<0||n.x>w)n.a*=-1;if(n.y<0||n.y>h)n.b*=-1;
+for(var j=i+1;j<p.length;j++){var o=p[j],dx=n.x-o.x,dy=n.y-o.y,d=Math.sqrt(dx*dx+dy*dy);
+if(d<160){x.beginPath();x.moveTo(n.x,n.y);x.lineTo(o.x,o.y);x.strokeStyle='rgba(217,70,239,'+(1-d/160)*.12+')';x.lineWidth=.6;x.stroke()}}
+var dx=m.x-n.x,dy=m.y-n.y,d=Math.sqrt(dx*dx+dy*dy);
+if(d<200){x.beginPath();x.arc(n.x,n.y,n.r+3,0,6.28);x.fillStyle='rgba(34,211,238,'+(1-d/200)*.2+')';x.fill()}
+x.beginPath();x.arc(n.x,n.y,n.r,0,6.28);x.fillStyle='rgba(167,139,250,'+(.4+Math.sin(n.q)*.2)+')';x.fill()}
+requestAnimationFrame(D)}D()})();
+</script>
+<script src="/js/brain-hero.js"></script>
+<script src="/js/pointer-light.js" defer></script>
+<script>
+(function () {
+  var cv = document.getElementById('brainCanvas');
+  if (!cv || !window.BrainHero) return;
+  var mq = window.matchMedia ? function (q) { return window.matchMedia(q).matches; } : function () { return false; };
+  var reduced = mq('(prefers-reduced-motion: reduce)'), fine = mq('(hover: hover) and (pointer: fine)');
+  var cores = navigator.hardwareConcurrency || 4;
+  var phone = !fine || Math.min(window.innerWidth, window.innerHeight) < 700;
+  var file = phone ? 'brain-100k' : 'brain-200k';
+  var brain = window.BrainHero.create(cv, {
+    host: document.getElementById('heroSection'),
+    src: '/brain/' + file + '.bin.gz', srcRaw: '/brain/' + file + '.bin',
+    copies: phone ? 1 : 2, reduced: reduced, hole: [0.78, 0.60, -0.02, 0.5]
+  });
+  if (!brain) return;
+  /* start together with the page: once the loader has let go */
+  var go = function () { setTimeout(function () { brain.start(); }, 250); };
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(go); else window.addEventListener('load', go);
+  setTimeout(go, 1200);
+  window.__brain = brain;
+})();
+</script>
+<script>
+/* Quiet details: a spark that runs round a button on hover, and a few faint neurons behind the sections. */
+(function () {
+  var q = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+  q('.btn, .nav-ai-btn').forEach(function (b) {
+    var t = document.createElement('i'), u = document.createElement('i');
+    t.className = 'spark t'; u.className = 'spark b'; t.setAttribute('aria-hidden', 'true'); u.setAttribute('aria-hidden', 'true');
+    b.appendChild(t); b.appendChild(u);
+  });
+
+  function rng(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  var uid = 0;
+  function neuron(seed) {
+    var r = rng(seed), paths = [], C = 300, i, id = 'n' + (++uid);
+    function branch(x, y, ang, len, w, depth) {
+      var d = 'M' + x.toFixed(1) + ' ' + y.toFixed(1), L = 0, curl = (r() - 0.5) * 0.07;
+      while (L < len) {
+        ang += (r() - 0.5) * 0.36 + curl; x += Math.cos(ang) * 8; y += Math.sin(ang) * 8; L += 8;
+        d += 'L' + x.toFixed(1) + ' ' + y.toFixed(1);
+        if (depth < 3 && L > len * 0.22 && L < len * 0.9 && r() < 0.085) branch(x, y, ang + (r() < 0.5 ? -1 : 1) * (0.45 + r() * 0.5), (len - L) * (0.5 + r() * 0.4), w * 0.68, depth + 1);
+      }
+      paths.push('<path d="' + d + '" stroke-width="' + w.toFixed(2) + '"/>');
+      return d;
+    }
+    var n = 5 + Math.floor(r() * 2), a0 = r() * 6.28, dend = '';
+    for (i = 0; i < n; i++) { var a = a0 + i / n * 6.28 + (r() - 0.5) * 0.5, d = branch(C + Math.cos(a) * 9, C + Math.sin(a) * 9, a, 100 + r() * 110, 1.7, 0); if (i === 1) dend = d; }
+    var ax = a0 + 3.3 + (r() - 0.5) * 0.4, axon = branch(C + Math.cos(ax) * 9, C + Math.sin(ax) * 9, ax, 285, 1.3, 2);
+    var T = (11 + r() * 5).toFixed(1), B = (r() * 6).toFixed(1);
+    function imp(path, dur, begin, back) {
+      return '<circle class="imp" r="2.3" fill="#fff" opacity="0"><animateMotion dur="' + dur + 's" begin="' + begin + 's" repeatCount="indefinite" calcMode="linear" keyPoints="' + (back ? '1;0;0' : '0;1;1') + '" keyTimes="0;0.17;1" path="' + path + '"/>' +
+        '<animate attributeName="opacity" dur="' + dur + 's" begin="' + begin + 's" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;0.02;0.14;0.17;1"/></circle>';
+    }
+    return '<svg viewBox="0 0 600 600" aria-hidden="true" focusable="false"><defs>' +
+      '<linearGradient id="' + id + 'g" gradientUnits="userSpaceOnUse" x1="60" y1="60" x2="540" y2="540"><stop offset="0" stop-color="#e879f9"/><stop offset="1" stop-color="#67e8f9"/></linearGradient>' +
+      '<radialGradient id="' + id + 's"><stop offset="0" stop-color="#f5d0fe" stop-opacity="0.9"/><stop offset="1" stop-color="#a78bfa" stop-opacity="0"/></radialGradient></defs>' +
+      '<g fill="none" stroke="url(#' + id + 'g)" stroke-linecap="round" stroke-linejoin="round">' + paths.join('') + '</g>' +
+      '<circle cx="300" cy="300" r="30" fill="url(#' + id + 's)" opacity="0.55"/><circle cx="300" cy="300" r="7.5" fill="#d8b4fe" opacity="0.8"/>' +
+      imp(axon, T, B, false) + imp(dend, (parseFloat(T) + 3.5).toFixed(1), (parseFloat(B) + 5).toFixed(1), true) + '</svg>';
+  }
+  var SPOTS = [
+    ['#about', [[5, 'left:-190px;bottom:-170px;width:640px;height:640px;transform:rotate(18deg)', 0.26]]],
+    ['#research', [[12, 'right:-200px;top:-150px;width:600px;height:600px;transform:rotate(-30deg)', 0.24]]],
+    ['#publications', [[23, 'left:-230px;bottom:-200px;width:660px;height:660px;transform:rotate(64deg)', 0.24]]],
+    ['#talks', [[31, 'right:-210px;bottom:-190px;width:620px;height:620px;transform:rotate(140deg)', 0.24]]],
+    ['#contact', [[44, 'left:-170px;top:-60px;width:560px;height:560px;transform:rotate(-12deg)', 0.28], [57, 'right:-190px;bottom:-150px;width:600px;height:600px;transform:rotate(100deg)', 0.28]]]
+  ];
+  var layers = [];
+  SPOTS.forEach(function (s) {
+    var sec = document.querySelector(s[0]); if (!sec) return;
+    var w = document.createElement('div'); w.className = 'neuro-bg'; w.setAttribute('aria-hidden', 'true');
+    w.innerHTML = s[1].map(function (n) { return neuron(n[0]).replace('<svg ', '<svg style="' + n[1] + ';--no:' + n[2] + '" '); }).join('');
+    sec.insertBefore(w, sec.firstChild); layers.push(w);
+  });
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (en) { en.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }); }, { threshold: 0.05 });
+    layers.forEach(function (l) { io.observe(l); });
+  } else { layers.forEach(function (l) { l.classList.add('on'); }); }
+
+  /* ---- action-potential trace beside every section label ---- */
+  var defs = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  defs.setAttribute('width', '0'); defs.setAttribute('height', '0'); defs.setAttribute('aria-hidden', 'true'); defs.style.position = 'absolute';
+  defs.innerHTML = '<defs><linearGradient id="spikeGrad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="64" y2="0"><stop offset="0" stop-color="#e879f9"/><stop offset="1" stop-color="#67e8f9"/></linearGradient></defs>';
+  document.body.appendChild(defs);
+  /* the centred Kapcsolat label already has its line above it: no second mark beside it */
+  var spikes = q('.s-label:not([data-no-spike])').map(function (l) {
+    var w = document.createElement('span');
+    w.innerHTML = '<svg class="spike" viewBox="0 0 64 18" aria-hidden="true" focusable="false"><path pathLength="100" d="M1 12H19C22 12 23 11 24.5 9L28 1.5L32 16C33.5 16.5 37 12.6 42 12H63"/></svg>';
+    var svg = w.firstChild; l.appendChild(svg); return svg;
+  });
+  if ('IntersectionObserver' in window) {
+    var so = new IntersectionObserver(function (en) { en.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('fired'); so.unobserve(e.target); } }); }, { threshold: 1, rootMargin: '0px 0px -12% 0px' });
+    spikes.forEach(function (x) { so.observe(x); });
+  } else { spikes.forEach(function (x) { x.classList.add('fired'); }); }
+
+  /* ---- the axon: a nerve fibre down the edge of the page; sections are its nodes ---- */
+  var SECS = [['about', 'Rólam'], ['research', 'Kutatás'], ['publications', 'Publikációk'], ['talks', 'Előadások'], ['projects', 'Projektek'], ['contact', 'Kapcsolat']]
+    .map(function (s) { return { el: document.getElementById(s[0]), label: s[1] }; }).filter(function (s) { return s.el; });
+  if (SECS.length) {
+    var rail = document.createElement('div'); rail.className = 'axon'; rail.setAttribute('role', 'navigation'); rail.setAttribute('aria-label', 'Szakaszok');
+    var G = '<defs><linearGradient id="axG" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="30"><stop offset="0" stop-color="#e879f9"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs>';
+    rail.innerHTML = '<svg width="30" height="28" viewBox="0 0 30 28" aria-hidden="true">' + G + '<g fill="none" stroke="url(#axG)" stroke-width="1.2" stroke-linecap="round" opacity="0.8"><path d="M15 15L7 6M7 6L3 7M7 6L8 2"/><path d="M15 15L23 6M23 6L27 7M23 6L22 2"/><path d="M15 15L4 17"/><path d="M15 15L26 17"/></g><circle cx="15" cy="16" r="5.2" fill="#c4b5fd"/><circle cx="15" cy="16" r="2" fill="#fff"/></svg>';
+    var segs = [], nodes = [];
+    SECS.forEach(function (s) {
+      var seg = document.createElement('i'); seg.className = 'axon-seg'; seg.setAttribute('aria-hidden', 'true'); rail.appendChild(seg); segs.push(seg);
+      var nb = document.createElement('button'); nb.type = 'button'; nb.className = 'axon-node'; nb.setAttribute('aria-label', s.label); nb.innerHTML = '<span>' + s.label + '</span>';
+      nb.addEventListener('click', function () { s.el.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+      nb.addEventListener('animationend', function () { nb.classList.remove('fire'); });
+      rail.appendChild(nb); nodes.push(nb);
+    });
+    var end = document.createElement('span'); end.setAttribute('aria-hidden', 'true');
+    end.innerHTML = '<svg width="26" height="18" viewBox="0 0 26 18"><g fill="none" stroke="#67e8f9" stroke-width="1.2" stroke-linecap="round" opacity="0.7"><path d="M13 0V6M13 6L5 13M13 6L21 13M13 6V14"/></g><circle cx="5" cy="14.5" r="1.6" fill="#67e8f9"/><circle cx="13" cy="15.5" r="1.6" fill="#67e8f9"/><circle cx="21" cy="14.5" r="1.6" fill="#67e8f9"/></svg>';
+    rail.appendChild(end.firstChild);
+    document.body.appendChild(rail);
+    var active = -1, tick = false;
+    function upd() {
+      tick = false;
+      var vh = window.innerHeight, ref = vh * 0.5, prevTop = -vh * 0.5 - (window.scrollY || window.pageYOffset), cur = -1;
+      prevTop = ref - (window.scrollY || window.pageYOffset) - vh * 0.0;   /* the hero's middle, in viewport coordinates */
+      SECS.forEach(function (s, i) {
+        var top = s.el.getBoundingClientRect().top, f = (ref - prevTop) / Math.max(1, top - prevTop);
+        f = f < 0 ? 0 : f > 1 ? 1 : f;
+        segs[i].style.setProperty('--f', f.toFixed(3));
+        var lit = top <= ref; nodes[i].classList.toggle('lit', lit); if (lit) cur = i;
+        prevTop = top;
+      });
+      if (cur !== active) {
+        nodes.forEach(function (n, i) { n.classList.toggle('active', i === cur); });
+        if (cur >= 0) nodes[cur].classList.add('fire');
+        active = cur;
+      }
+      rail.classList.toggle('show', (window.scrollY || window.pageYOffset) > vh * 0.55);
+    }
+    window.addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true });
+    window.addEventListener('resize', upd);
+    upd();
+  }
+})();
+</script>
+</body>
+</html>
