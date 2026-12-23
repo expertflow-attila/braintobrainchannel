@@ -456,8 +456,12 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--t);-webki
 <!-- Chat-only mode (V2 főoldalról jövő ?open=chat link esetén) -->
 <style id="chatOnlyStyles">
   html.chat-only, html.chat-only body { background:#0e0520 !important; overflow:hidden !important; }
-  html.chat-only body > *:not(#ov-chat) { display:none !important; }
-  html.chat-only #ov-chat { display:flex !important; opacity:1 !important; visibility:visible !important; }
+  html.chat-only body > *:not(#ov-chat):not(#chatBrainWrap) { display:none !important; }
+  html.chat-only #ov-chat { display:flex !important; opacity:1 !important; visibility:visible !important; background:transparent !important; backdrop-filter:none !important; -webkit-backdrop-filter:none !important; }
+  #chatBrainWrap { position:fixed; inset:0; z-index:1; pointer-events:none; overflow:hidden; }
+  #chatBrainWrap .brain-canvas { -webkit-mask-image:none; mask-image:none; }
+  #chatBrainWrap .brain-canvas.is-ready { opacity:.5; }
+  html.chat-only #ov-chat .panel { background:rgba(10,3,24,.78) !important; }
 </style>
 <script>
 (function(){
@@ -1512,14 +1516,24 @@ function askDis(name) {
 (function () {
   var cv = document.getElementById('brainCanvas');
   if (!cv || !window.BrainHero) return;
-  /* opened straight into the chat: the hero is hidden, so the brain is not loaded at all */
-  if (document.documentElement.classList.contains('chat-only')) return;
+  /* opened straight into the chat: the hero is hidden, so the brain gets its own faint, non-interactive layer behind the chat */
+  var chatOnly = document.documentElement.classList.contains('chat-only'), host = document.getElementById('hero');
+  if (chatOnly) {
+    host = document.createElement('div'); host.id = 'chatBrainWrap'; host.setAttribute('aria-hidden', 'true');
+    cv = document.createElement('canvas'); cv.className = 'brain-canvas';
+    host.appendChild(cv); document.body.appendChild(host);
+  }
   var mq = window.matchMedia ? function (q) { return window.matchMedia(q).matches; } : function () { return false; };
   var reduced = mq('(prefers-reduced-motion: reduce)'), fine = mq('(hover: hover) and (pointer: fine)');
   var phone = !fine || Math.min(window.innerWidth, window.innerHeight) < 700;
   var file = phone ? 'brain-100k' : 'brain-200k';
-  var brain = window.BrainHero.create(cv, {
-    host: document.getElementById('hero'),
+  var brain = window.BrainHero.create(cv, chatOnly ? {
+    host: host,
+    src: '/brain/brain-100k.bin.gz', srcRaw: '/brain/brain-100k.bin',
+    copies: 1, reduced: reduced, interactive: false,
+    gain: 1.0, bloom: 0.6, sky: 0.4
+  } : {
+    host: host,
     src: '/brain/' + file + '.bin.gz', srcRaw: '/brain/' + file + '.bin',
     copies: phone ? 1 : 2, reduced: reduced, hole: [0.9, 0.62, -0.02, 0.72],
     gain: 1.25, bloom: 0.8, sky: 0.6, tilt: 0.7, touchGain: 0.8
