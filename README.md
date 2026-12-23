@@ -10,7 +10,6 @@ Abbas Anna Anoir weboldala. Három statikus oldal és egy kis szerveroldali füg
 | `public/neurolab/index.html` | NeuroLab, benne az AI-asszisztens, a felmérés és a betegségatlasz |
 | `public/kviz/index.html` | Kvíz |
 | `public/js/brain-hero.js` | Az agyat kirajzoló pontfelhő, mindhárom oldal ezt használja |
-| `public/js/pointer-light.js` | Az egeret követő fény, mindhárom oldal ezt használja |
 | `public/brain/` | Az agy pontjainak adata (forrása és licence a `LICENSE.txt` fájlban) |
 | `public/images/` | Képek, logók |
 | `api/chat.js` | Az AI-asszisztens szerveroldali része |
