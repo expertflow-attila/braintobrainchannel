@@ -460,7 +460,7 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--t);-webki
   html.chat-only #ov-chat { display:flex !important; opacity:1 !important; visibility:visible !important; background:transparent !important; backdrop-filter:none !important; -webkit-backdrop-filter:none !important; }
   #chatBrainWrap { position:fixed; inset:0; z-index:1; pointer-events:none; overflow:hidden; }
   #chatBrainWrap .brain-canvas { -webkit-mask-image:none; mask-image:none; }
-  #chatBrainWrap .brain-canvas.is-ready { opacity:.5; }
+  #chatBrainWrap .brain-canvas.is-ready { opacity:.9; }
   html.chat-only #ov-chat .panel { background:rgba(10,3,24,.78) !important; }
 </style>
 <script>
@@ -1516,7 +1516,7 @@ function askDis(name) {
 (function () {
   var cv = document.getElementById('brainCanvas');
   if (!cv || !window.BrainHero) return;
-  /* opened straight into the chat: the hero is hidden, so the brain gets its own faint, non-interactive layer behind the chat */
+  /* opened straight into the chat: the hero is hidden, so only the soft drifting points are shown behind the chat, without the brain shape */
   var chatOnly = document.documentElement.classList.contains('chat-only'), host = document.getElementById('hero');
   if (chatOnly) {
     host = document.createElement('div'); host.id = 'chatBrainWrap'; host.setAttribute('aria-hidden', 'true');
@@ -1530,8 +1530,8 @@ function askDis(name) {
   var brain = window.BrainHero.create(cv, chatOnly ? {
     host: host,
     src: '/brain/brain-100k.bin.gz', srcRaw: '/brain/brain-100k.bin',
-    copies: 1, reduced: reduced, interactive: false,
-    gain: 1.0, bloom: 0.6, sky: 0.4
+    copies: 1, reduced: reduced, interactive: false, skyOnly: true,
+    gain: 1.0, bloom: 0, sky: 0.9, freeStars: 1400
   } : {
     host: host,
     src: '/brain/' + file + '.bin.gz', srcRaw: '/brain/' + file + '.bin',

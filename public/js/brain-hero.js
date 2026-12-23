@@ -217,8 +217,8 @@ window.BrainHero = (function () {
       var pitch = dbg.pitch != null ? dbg.pitch : (0.12 + 0.04 * Math.sin(time * 0.05 + 1.0) + mouse.sy * 0.05 * TILT);
 
       gl.uniform1f(U.uTime, time); gl.uniform1f(U.uAsp, asp);
-      gl.uniform1f(U.uForm, dbg.form != null ? dbg.form : e);
-      gl.uniform1f(U.uFlash, cl((1 - intro) * 6));
+      gl.uniform1f(U.uForm, opt.skyOnly ? 0 : (dbg.form != null ? dbg.form : e)); /* skyOnly: the points never gather into the brain */
+      gl.uniform1f(U.uFlash, opt.skyOnly ? 0 : cl((1 - intro) * 6));
       gl.uniform1f(U.uSky, opt.sky != null ? opt.sky : 0.75);
       gl.uniform1f(U.uFree, (opt.freeStars != null ? opt.freeStars : 700) * Math.min(1.5, Math.max(0.4, W * H / 1.3e6)) / drawN);
       gl.uniform3f(U.uC, 0, cy, bs);
