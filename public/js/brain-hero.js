@@ -220,7 +220,7 @@ window.BrainHero = (function () {
       gl.uniform1f(U.uForm, opt.skyOnly ? 0 : (dbg.form != null ? dbg.form : e)); /* skyOnly: the points never gather into the brain */
       gl.uniform1f(U.uFlash, opt.skyOnly ? 0 : cl((1 - intro) * 6));
       gl.uniform1f(U.uSky, opt.sky != null ? opt.sky : 0.75);
-      gl.uniform1f(U.uFree, (opt.freeStars != null ? opt.freeStars : 700) * Math.min(1.5, Math.max(0.4, W * H / 1.3e6)) / drawN);
+      gl.uniform1f(U.uFree, opt.skyOnly ? 1.01 : (opt.freeStars != null ? opt.freeStars : 700) * Math.min(1.5, Math.max(0.4, W * H / 1.3e6)) / drawN);
       gl.uniform3f(U.uC, 0, cy, bs);
       lastR = rot(yaw, pitch, -0.03); lastBs = bs; lastCy = cy;
       gl.uniformMatrix3fv(U.uR, false, lastR);
@@ -271,8 +271,14 @@ window.BrainHero = (function () {
     function play() { if (raf || !ready || !started || lost || paused || !inView || document.hidden) return; if (REDUCED) { draw(0); return; } last = performance.now(); raf = requestAnimationFrame(frame); }
     function stop() { if (raf) { cancelAnimationFrame(raf); raf = 0; } }
 
-    load(opt.src, opt.srcRaw).then(function (buf) {
-      var d = decode(buf, opt.copies || 1);
+    /* skyOnly: a few thousand drifting points, generated here, no brain file is downloaded */
+    function skyData(n) {
+      var pos = new Float32Array(n * 3), att = new Int8Array(n * 4), i;
+      for (i = 0; i < n * 3; i++) pos[i] = Math.random() * 2 - 1;
+      return { n: n, pos: pos, att: att };
+    }
+    (opt.skyOnly ? Promise.resolve(null) : load(opt.src, opt.srcRaw)).then(function (buf) {
+      var d = buf ? decode(buf, opt.copies || 1) : skyData(opt.skyPoints || 2600);
       N = drawN = d.n;
       var b1 = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b1); gl.bufferData(gl.ARRAY_BUFFER, d.pos, gl.STATIC_DRAW);
       gl.enableVertexAttribArray(A.pos); gl.vertexAttribPointer(A.pos, 3, gl.FLOAT, false, 0, 0);

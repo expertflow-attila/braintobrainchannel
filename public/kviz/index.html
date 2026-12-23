@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mennyit tudsz az agyadról? — BrainToBrain Kvíz</title>
+<link rel="canonical" href="https://braintobrainchannel.com/kviz">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23d946ef'/%3E%3Cstop offset='100%25' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M16 4C9.4 4 4 9.4 4 16c0 3.2 1.3 6.2 3.5 8.4.5-2.3 2-4.2 4-5.3-.3-.9-.5-1.9-.5-3C11 12.7 13.2 10 16 10s5 2.7 5 6.1c0 1-.2 2-.5 3 2 1.1 3.5 3 4 5.3C26.7 22.2 28 19.2 28 16c0-6.6-5.4-12-12-12zm-3 12.1c0-1.7.7-3.2 1.8-4.2.4-.3.8-.6 1.2-.8.4.2.8.5 1.2.8 1.1 1 1.8 2.5 1.8 4.2 0 .7-.1 1.4-.3 2-.9-.3-1.8-.5-2.7-.5s-1.8.2-2.7.5c-.2-.6-.3-1.3-.3-2z' fill='url(%23g)'/%3E%3C/svg%3E">
 <meta name="description" content="10 kérdés az agy működéséről, öregedéséről és arról, mit tehetsz ma azért, hogy holnap is éles maradjon a gondolkodásod. Készítette Abbas Anna Anoir.">
 <meta property="og:title" content="Mennyit tudsz az agyadról? — BrainToBrain Kvíz">
 <meta property="og:description" content="10 tudományos alapú kérdés az emberi agyról. Teszteld a tudásod!">
@@ -145,6 +147,8 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min
 
 /* ===== Screens & Slide transitions ===== */
 .screen{display:none;animation:slideIn .5s cubic-bezier(.16,1,.3,1)}.screen.on{display:block}
+/* keep the progress row and the result clear of the fixed navigation */
+#questionS,#resultS{padding-top:5rem}
 .screen.slide-out-left{animation:slideOutLeft .35s ease forwards}
 .screen.slide-in-right{animation:slideInRight .45s cubic-bezier(.16,1,.3,1) forwards}
 @keyframes slideIn{from{opacity:0;transform:translateX(50px)}to{opacity:1;transform:translateX(0)}}
@@ -706,14 +710,10 @@ function updateTimerDisplay(){
 
 /* ===== HIDE/SHOW INTRO-ONLY ELEMENTS ===== */
 function hideIntroLayers(){
-  document.getElementById('splineBg').classList.add('hidden');
-  if(window.__brain)window.__brain.pause();
   document.getElementById('svgGrid').classList.add('hidden');
   document.getElementById('floatingEls').classList.add('hidden');
 }
 function showIntroLayers(){
-  document.getElementById('splineBg').classList.remove('hidden');
-  if(window.__brain)window.__brain.resume();
   document.getElementById('svgGrid').classList.remove('hidden');
   document.getElementById('floatingEls').classList.remove('hidden');
 }
@@ -1152,24 +1152,16 @@ function resetQuiz(){
 <script>window.addEventListener('scroll',function(){document.getElementById('tnav').classList.toggle('sc',window.scrollY>50)});</script>
 <script src="/js/brain-hero.js"></script>
 <script>
-/* the same brain as on the home page, kept quieter here: it sits behind the text and never competes with it */
+/* soft drifting points only (no brain shape here), kept behind the intro, the questions and the result */
 (function () {
   var cv = document.getElementById('brainCanvas');
   if (!cv || !window.BrainHero) return;
   var mq = window.matchMedia ? function (q) { return window.matchMedia(q).matches; } : function () { return false; };
   var reduced = mq('(prefers-reduced-motion: reduce)'), fine = mq('(hover: hover) and (pointer: fine)');
   var phone = !fine || Math.min(window.innerWidth, window.innerHeight) < 700;
-  var file = phone ? 'brain-100k' : 'brain-200k';
-  var brain = window.BrainHero.create(cv, {
-    host: document.getElementById('splineBg'),
-    src: '/brain/' + file + '.bin.gz', srcRaw: '/brain/' + file + '.bin',
-    copies: phone ? 1 : 2, reduced: reduced, hole: [0.9, 0.62, -0.02, 0.72],
-    gain: 0.6, bloom: 0.6, sky: 0.5, tilt: 0.7, touchGain: 0.8, cy: -0.02
-  });
+  var brain = window.BrainHero.create(cv, { host: document.getElementById('splineBg'), reduced: reduced, interactive: false, skyOnly: true, skyPoints: phone ? 1400 : 2600, bloom: 0, sky: 0.9 });
   if (!brain) return;
-  var go = function () { setTimeout(function () { brain.start(); }, 250); };
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(go); else window.addEventListener('load', go);
-  setTimeout(go, 1200);
+  brain.start();
   window.__brain = brain;
 })();
 </script>

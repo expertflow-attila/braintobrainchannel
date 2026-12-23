@@ -4,12 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>BrainToBrain NeuroLab — AI Agytudományi Platform</title>
+<link rel="canonical" href="https://braintobrainchannel.com/neurolab">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23d946ef'/%3E%3Cstop offset='100%25' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M16 4C9.4 4 4 9.4 4 16c0 3.2 1.3 6.2 3.5 8.4.5-2.3 2-4.2 4-5.3-.3-.9-.5-1.9-.5-3C11 12.7 13.2 10 16 10s5 2.7 5 6.1c0 1-.2 2-.5 3 2 1.1 3.5 3 4 5.3C26.7 22.2 28 19.2 28 16c0-6.6-5.4-12-12-12zm-3 12.1c0-1.7.7-3.2 1.8-4.2.4-.3.8-.6 1.2-.8.4.2.8.5 1.2.8 1.1 1 1.8 2.5 1.8 4.2 0 .7-.1 1.4-.3 2-.9-.3-1.8-.5-2.7-.5s-1.8.2-2.7.5c-.2-.6-.3-1.3-.3-2z' fill='url(%23g)'/%3E%3C/svg%3E">
 <meta name="description" content="AI-alapú, interaktív agytudományi platform. Ismerd meg az agyad titkait mesterséges intelligencia segítségével.">
 <meta property="og:title" content="BrainToBrain NeuroLab — AI Agytudományi Platform">
 <meta property="og:description" content="AI-alapú, interaktív agytudományi platform az agy működéséről, öregedéséről és védelméről. Abbas Anna Anoir, Semmelweis Egyetem.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://braintobrainchannel.com/neurolab">
-<meta property="og:image" content="https://braintobrainchannel.com/og-image.png">
+<meta property="og:image" content="https://braintobrainchannel.com/images/anna-design.png">
 <meta property="og:locale" content="hu_HU">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="BrainToBrain NeuroLab — AI Agytudományi Platform">
@@ -456,12 +458,14 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--t);-webki
 <!-- Chat-only mode (V2 főoldalról jövő ?open=chat link esetén) -->
 <style id="chatOnlyStyles">
   html.chat-only, html.chat-only body { background:#0e0520 !important; overflow:hidden !important; }
-  html.chat-only body > *:not(#ov-chat):not(#chatBrainWrap) { display:none !important; }
+  html.chat-only body > *:not(#ov-chat):not(#skyWrap) { display:none !important; }
   html.chat-only #ov-chat { display:flex !important; opacity:1 !important; visibility:visible !important; background:transparent !important; backdrop-filter:none !important; -webkit-backdrop-filter:none !important; }
-  #chatBrainWrap { position:fixed; inset:0; z-index:1; pointer-events:none; overflow:hidden; }
-  #chatBrainWrap .brain-canvas { -webkit-mask-image:none; mask-image:none; }
-  #chatBrainWrap .brain-canvas.is-ready { opacity:.9; }
-  html.chat-only #ov-chat .panel { background:rgba(10,3,24,.78) !important; }
+  /* the soft drifting points: behind the hero, and behind every overlay panel */
+  #skyWrap { position:absolute; inset:0; pointer-events:none; overflow:hidden; }
+  #skyWrap.over { position:fixed; z-index:199; background:#0b0419; }
+  #skyWrap.over .brain-canvas { -webkit-mask-image:none; mask-image:none; }
+  html.sky-on .ov { background:transparent; backdrop-filter:none; -webkit-backdrop-filter:none; }
+  html.sky-on .ov .panel { background:rgba(10,3,24,.78); }
 </style>
 <script>
 (function(){
@@ -524,7 +528,7 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--t);-webki
 <section class="hero" id="hero">
   <!-- Brain: the same points of light as on the home page, quieter -->
   <div class="hero-spline-bg">
-    <canvas class="brain-canvas" id="brainCanvas" aria-hidden="true"></canvas>
+    <div id="skyWrap" aria-hidden="true"><canvas class="brain-canvas" id="brainCanvas"></canvas></div>
     <div class="hero-spline-overlay"></div>
   </div>
 
@@ -552,11 +556,11 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--t);-webki
       <span class="ln"></span>
     </div>
     <h1>
-      <span class="hero-word" style="animation-delay:0.4s">Ismerd</span>
-      <span class="hero-word" style="animation-delay:0.55s">meg</span>
-      <span class="hero-word" style="animation-delay:0.7s">az</span><br>
-      <span class="hero-word gr" style="animation-delay:0.85s">agyad</span>
-      <span class="hero-word gr" style="animation-delay:1.0s">titkait</span>
+      <span class="hero-word" style="animation-delay:0.3s">Ismerd</span>
+      <span class="hero-word" style="animation-delay:0.3s">meg</span>
+      <span class="hero-word" style="animation-delay:0.3s">az</span><br>
+      <span class="hero-word gr" style="animation-delay:0.3s">agyad</span>
+      <span class="hero-word gr" style="animation-delay:0.3s">titkait</span>
     </h1>
     <p class="hero-sub">Mesterséges intelligenciával segített, interaktív platform az agy működéséről, öregedéséről és védelméről.</p>
     <div class="hero-bottom-tag">
@@ -1032,6 +1036,7 @@ function closeMobileMenu() {
 // ============================================================
 function oT(id) {
   document.getElementById('ov-' + id).classList.add('open');
+  if (window.__skyOver) window.__skyOver(true);
   document.body.style.overflow = 'hidden';
   closeMobileMenu();
   if (id === 'assess') initAs();
@@ -1040,6 +1045,7 @@ function oT(id) {
 }
 function cT(id) {
   document.getElementById('ov-' + id).classList.remove('open');
+  if (window.__skyOver && !document.querySelector('.ov.open')) window.__skyOver(false);
   document.body.style.overflow = '';
   try {
     if (id === 'chat' && new URLSearchParams(window.location.search).get('open') === 'chat') {
@@ -1512,36 +1518,24 @@ function askDis(name) {
 </script>
 <script src="/js/brain-hero.js"></script>
 <script>
-/* the same brain as on the home page, kept quieter here: it sits behind the text and never competes with it */
+/* soft drifting points only (no brain shape here): behind the hero, and moved behind the panel while an overlay is open */
 (function () {
-  var cv = document.getElementById('brainCanvas');
-  if (!cv || !window.BrainHero) return;
-  /* opened straight into the chat: the hero is hidden, so only the soft drifting points are shown behind the chat, without the brain shape */
-  var chatOnly = document.documentElement.classList.contains('chat-only'), host = document.getElementById('hero');
-  if (chatOnly) {
-    host = document.createElement('div'); host.id = 'chatBrainWrap'; host.setAttribute('aria-hidden', 'true');
-    cv = document.createElement('canvas'); cv.className = 'brain-canvas';
-    host.appendChild(cv); document.body.appendChild(host);
-  }
+  var wrap = document.getElementById('skyWrap'), cv = document.getElementById('brainCanvas');
+  if (!wrap || !cv || !window.BrainHero) return;
+  var home = wrap.parentNode, root = document.documentElement, chatOnly = root.classList.contains('chat-only');
   var mq = window.matchMedia ? function (q) { return window.matchMedia(q).matches; } : function () { return false; };
   var reduced = mq('(prefers-reduced-motion: reduce)'), fine = mq('(hover: hover) and (pointer: fine)');
   var phone = !fine || Math.min(window.innerWidth, window.innerHeight) < 700;
-  var file = phone ? 'brain-100k' : 'brain-200k';
-  var brain = window.BrainHero.create(cv, chatOnly ? {
-    host: host,
-    src: '/brain/brain-100k.bin.gz', srcRaw: '/brain/brain-100k.bin',
-    copies: 1, reduced: reduced, interactive: false, skyOnly: true,
-    gain: 1.0, bloom: 0, sky: 0.9, freeStars: 1400
-  } : {
-    host: host,
-    src: '/brain/' + file + '.bin.gz', srcRaw: '/brain/' + file + '.bin',
-    copies: phone ? 1 : 2, reduced: reduced, hole: [0.9, 0.62, -0.02, 0.72],
-    gain: 1.25, bloom: 0.8, sky: 0.6, tilt: 0.7, touchGain: 0.8
-  });
+  var brain = window.BrainHero.create(cv, { host: wrap, reduced: reduced, interactive: false, skyOnly: true, skyPoints: phone ? 1400 : 2600, bloom: 0, sky: 0.9 });
   if (!brain) return;
-  var go = function () { setTimeout(function () { brain.start(); }, 250); };
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(go); else window.addEventListener('load', go);
-  setTimeout(go, 1200);
+  root.classList.add('sky-on');
+  function over(on) {
+    if (on) { wrap.classList.add('over'); document.body.appendChild(wrap); }
+    else if (!chatOnly) { wrap.classList.remove('over'); home.insertBefore(wrap, home.firstChild); }
+  }
+  window.__skyOver = over;
+  if (chatOnly || document.querySelector('.ov.open')) over(true);
+  brain.start();
   window.__brain = brain;
 })();
 </script>
